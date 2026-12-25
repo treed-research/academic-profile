@@ -1,6 +1,6 @@
 """Builds the pages in public/ from data/asr_summary.csv, so every figure on the
 page comes from the dissertation's results file. Run: python3 build.py"""
-import csv, html
+import csv, re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -105,7 +105,7 @@ for name, path, title, desc in [
     page = layout.replace("{{MAIN}}", (ROOT / f"templates/{name}.html").read_text())
     for k, v in dict(vals, PATH=path, TITLE=title, DESC=desc).items():
         page = page.replace("{{" + k + "}}", str(v))
-    assert "{{" not in page
+    assert not re.search(r"\{\{[A-Z]+\}\}", page)
     (ROOT / f"public/{name}.html").write_text(page)
 (ROOT / "public/style.css").write_text((ROOT / "style.css").read_text() + "\n" + pick_css + "\n")
 print("built", WORSE, BETTER, NONE, {d: sg(a) for d, a in avg.items()})

@@ -26,6 +26,8 @@ h3{font-size:1.0625rem;font-weight:600}
 p,ol{max-width:38rem}h1+p,h2+p,p+p,p+ol,h2+ol{margin-top:.8rem}h2+h3{margin-top:.8rem}p+h3{margin-top:1.4rem}
 .meta,h1+.meta{color:var(--soft);margin-top:.15rem}
 cite{font-style:normal;font-weight:600}strong{font-weight:600}
+.work{font:500 1.2rem/1.35 Gelasio,Georgia,serif}.links{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;font-weight:600}.open{max-width:38rem;margin-top:.5rem}.open li{padding-left:1rem;border-left:3px solid var(--gold)}.open li+li{margin-top:.6rem}
+pre{font:.9rem/1.55 ui-monospace,Menlo,Consolas,monospace;background:var(--side-b);padding:1rem;margin-top:1rem;max-width:38rem;overflow-x:auto}
 .more{font-weight:600}
 figure{margin-block:1.5rem}figcaption{font-size:.95rem;line-height:1.5;color:var(--soft);margin-top:.75rem;max-width:38rem}
 svg{display:block;width:100%;height:auto}.bars{max-width:40rem}
@@ -37,7 +39,6 @@ svg .tb{fill:var(--better);font-weight:600}svg .tw{fill:var(--worse);font-weight
 .side-b{fill:var(--side-b)}.side-w{fill:var(--side-w)}.row{stroke:#fff;stroke-width:2}svg .ds{font-weight:600}
 .dot{transition:opacity .2s}.dot.worse{fill:var(--worse)}.dot.better{fill:var(--better)}.dot.none{fill:#fff;stroke:#6d7f84;stroke-width:1.75}
 .lbl{display:none;font-weight:600}
-.certs{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem;max-width:38rem;margin-block:.8rem 1.2rem}
 ul{list-style:none;padding:0;margin-top:.25rem}
 ol{padding-left:1.25rem}li+li{margin-top:.1rem}ol li+li{margin-top:.6rem}
 .picks{border:0;padding:0;margin-top:1.75rem}.picks legend{font-weight:600;margin-bottom:.5rem;padding:0}

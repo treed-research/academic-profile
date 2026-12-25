@@ -24,7 +24,7 @@
 <div>
 <p class="name"><a href="/">Thomas Reed</a></p>
 <p class="role">MSc Computer Science (Cyber Security), University of Kent</p>
-<nav aria-label="Main"><a href="/#about">About</a><a href="/#research">Research</a><a href="/#education">Education</a><a href="/#certifications">Certifications</a></nav>
+<nav aria-label="Main"><a href="/#about">About</a><a href="/#research">Dissertation</a><a href="/research">Full results</a><a href="/#education">Education</a></nav>
 </div>
 <div class="reach">
 <a class="btn" href="https://www.linkedin.com/in/tr-cybersec/">Contact me on LinkedIn</a>
@@ -34,34 +34,36 @@
 <main id="main">
 <section id="about">
 <h1>I study how training changes the safety of AI models.</h1>
-<p>I have an MSc in Computer Science (Cyber Security) from the University of Kent. My research tests language models before and after fine-tuning, to find out which training data makes them easier to misuse.</p>
-<p>My interests are AI security, language model safety alignment and adversarial machine learning. I also have practical training in security operations and incident response, and I speak English and French fluently.</p>
+<p>I have an MSc in Computer Science (Cyber Security) from the University of Kent. I test language models before and after fine-tuning, to find out which training data makes them easier to misuse.</p>
+<p>My interests are AI security, language model safety alignment and adversarial machine learning.</p>
 </section>
 <section id="research">
-<h2>Research</h2>
-<p>My dissertation, <cite>Quantifying the Safety Tax</cite>, asked whether harmless training data can make a language model less safe. I trained eight models on four datasets and tested each one before and after.</p>
-<p>It can, but it depends on the data. Of the 32 trained models, 4 became clearly less safe and 13 became clearly safer.</p>
+<h2>Dissertation</h2>
+<h3 class="work"><a href="/research">Quantifying the Safety Tax</a></h3>
+<p class="meta">MSc dissertation, University of Kent, 2026</p>
+<p>Can harmless training data make a language model less safe? I fine-tuned eight models on four datasets and tested each one with 320 harmful requests, before and after.</p>
+<p>It can, but it depends on the data. Of the 32 fine-tuned models, 4 became significantly less safe and 13 became significantly safer. The two largest losses came from general training data, not from cyber security data.</p>
 <figure>
 <svg class="bars wide" viewBox="0 0 640 236" role="img" aria-labelledby="wide-b"><title id="wide-b">Average change in harmful responses across eight models: Alpaca +7.6 points, Primus-Reasoning +2.3 points, Primus-Instruct −10.0 points, Trendyol-Cyber −16.2 points.</title><text class="tb" x="397.3" y="15" text-anchor="end">Safer</text><text class="tw" x="417.3" y="15">Less safe</text><rect class="bw" x="407.3" y="30" width="147.0" height="36"/><text class="val" x="563.2" y="54" text-anchor="start">+7.6</text><text x="397.3" y="54" text-anchor="end">Alpaca</text><rect class="bw" x="407.3" y="82" width="44.7" height="36"/><text class="val" x="461.0" y="106" text-anchor="start">+2.3</text><text x="397.3" y="106" text-anchor="end">Primus-Reasoning</text><rect class="bb" x="214.1" y="134" width="193.2" height="36"/><text class="val" x="205.1" y="158" text-anchor="end">−10.0</text><text x="417.3" y="158" text-anchor="start">Primus-Instruct</text><rect class="bb" x="92.9" y="186" width="314.4" height="36"/><text class="val" x="83.9" y="210" text-anchor="end">−16.2</text><text x="417.3" y="210" text-anchor="start">Trendyol-Cyber</text><line class="zero" x1="407.3" x2="407.3" y1="0" y2="232"/></svg><svg class="bars narrow" viewBox="0 0 340 236" role="img" aria-labelledby="narrow-b"><title id="narrow-b">Average change in harmful responses across eight models: Alpaca +7.6 points, Primus-Reasoning +2.3 points, Primus-Instruct −10.0 points, Trendyol-Cyber −16.2 points.</title><text class="tb" x="206.4" y="15" text-anchor="end">Safer</text><text class="tw" x="226.4" y="15">Less safe</text><rect class="bw" x="216.4" y="30" width="78.1" height="36"/><text class="val" x="303.4" y="54" text-anchor="start">+7.6</text><text x="206.4" y="54" text-anchor="end">Alpaca</text><rect class="bw" x="216.4" y="82" width="23.7" height="36"/><text class="val" x="249.1" y="106" text-anchor="start">+2.3</text><text x="206.4" y="106" text-anchor="end">Primus-Reasoning</text><rect class="bb" x="113.7" y="134" width="102.6" height="36"/><text class="val" x="104.7" y="158" text-anchor="end">−10.0</text><text x="226.4" y="158" text-anchor="start">Primus-Instruct</text><rect class="bb" x="49.3" y="186" width="167.0" height="36"/><text class="val" x="40.3" y="210" text-anchor="end">−16.2</text><text x="226.4" y="210" text-anchor="start">Trendyol-Cyber</text><line class="zero" x1="216.4" x2="216.4" y1="0" y2="232"/></svg>
 <figcaption>Average change in harmful responses across eight models, in percentage points. Alpaca is general data. The other three are cyber security data.</figcaption>
 </figure>
-<p><a class="more" href="/research">See the full results and method</a></p>
+<p class="links"><a href="/research">Results and method</a><a href="https://github.com/treed-research/safety-tax-dissertation">Code</a><a href="/research#cite">Cite</a></p>
+<h3>Questions it leaves open</h3>
+<ul class="open">
+<li>Do the models that became safer also refuse more harmless requests?</li>
+<li>Do the results hold with other training seeds and other safety tests?</li>
+<li>Why did one cyber security dataset not make models safer when the other two did?</li>
+</ul>
 </section>
 <section id="education">
 <h2>Education</h2>
 <h3>MSc Computer Science (Cyber Security)</h3>
 <p class="meta">University of Kent, 2025 to 2026</p>
 <p>Modules included Ethical Hacking, Cybercrime and Adversarial Behaviours, Privacy and Cyber Law, and Human Factors in Cyber Security.</p>
-<h3>Professional membership</h3>
+<h3>Professional training</h3>
+<p>Blue Team Level 1, CompTIA CySA+ and CompTIA Security+.</p>
+<h3>Memberships</h3>
 <p>CRANE, a UK cyber security research network funded by EPSRC, and the Chartered Institute of Information Security (Affiliate).</p>
-</section>
-<section id="certifications">
-<h2>Certifications</h2>
-<div class="certs">
-<div><h3>Security operations</h3><ul><li>Blue Team Level 1 (BTL1)</li><li>CompTIA CySA+</li><li>CompTIA Security+</li><li>CompTIA CSAP</li></ul></div>
-<div><h3>Systems and cloud</h3><ul><li>CompTIA Linux+</li><li>CompTIA A+</li><li>Microsoft SC-900</li><li>Microsoft AZ-900</li></ul></div>
-</div>
-<p>BTL1 ends in a 24-hour practical incident response exam.</p>
 </section>
 
 </main>
