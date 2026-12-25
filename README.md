@@ -1,20 +1,14 @@
-# Academic Profile
+# Academic profile
 
-Personal academic profile website for Thomas Reed.
+Personal academic site for Thomas Reed. Live at https://academic-profile-tau.vercel.app
 
-- **Live site:** https://academic-profile-tau.vercel.app
-- **Stack:** Vite, React, Tailwind CSS
+Plain HTML and CSS, with no JavaScript and no packages to install.
 
-## Local development
+- `template.html` and `style.css`: the words and the design
+- `data/asr_summary.csv`: results copied from [safety-tax-dissertation](https://github.com/treed-research/safety-tax-dissertation)
+- `build.py`: puts the results into the page and writes it to `public/`
+- `public/`: the finished site that Vercel serves
 
-```bash
-npm install
-npm run dev
-```
+After changing the template, styles or data, run `python3 build.py` and commit the result.
 
-## Production build
-
-```bash
-npm run build
-npm run preview
-```
+Font: Fira Sans, SIL Open Font License.

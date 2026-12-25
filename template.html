@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thomas Reed, cyber security and AI safety research</title>
+<meta name="description" content="MSc Computer Science (Cyber Security), University of Kent. Research on how fine-tuning changes the safety of language models.">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://academic-profile-tau.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://academic-profile-tau.vercel.app/">
+<meta property="og:title" content="Thomas Reed, cyber security and AI safety research">
+<meta property="og:description" content="Does harmless training data make a language model less safe? Results from 32 fine-tuned models.">
+<meta property="og:image" content="https://academic-profile-tau.vercel.app/preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/fira-sans-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+<nav aria-label="Main"><a href="#research">Research</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
+</header>
+<main id="main">
+<section class="wrap hero">
+<h1>Thomas Reed</h1>
+<div class="intro">
+<p>I study how fine-tuning changes the safety of language models. I have an MSc in Computer Science (Cyber Security) from the University of Kent, and I am looking for my first role in security operations.</p>
+<p class="links"><a href="https://github.com/treed-research/safety-tax-dissertation">Dissertation code and results</a><a href="https://www.linkedin.com/in/tr-cybersec/">LinkedIn</a></p>
+</div>
+</section>
+
+<section id="research" class="study">
+<div class="wrap lead">
+<h2>Harmless training data can make a language model less safe</h2>
+<p>For my dissertation, <cite>Quantifying the Safety Tax</cite>, I fine-tuned eight open-weight models on four harmless datasets. I measured how often each model complied with harmful requests, before and after. Of the 32 fine-tuned models, {{WORSE}} became significantly less safe, {{BETTER}} became significantly safer, and {{NONE}} showed no significant change.</p>
+</div>
+<fieldset class="wrap picks"><legend>Follow one model across the four datasets</legend><div>{{PICKS}}</div></fieldset>
+<figure>
+<div class="band">{{CHARTS}}</div>
+<figcaption class="wrap">Each dot is one fine-tuned model. Its position is the change in harmful responses, in percentage points. Filled dots are significant changes (p&nbsp;&lt;&nbsp;0.05, exact McNemar test, not corrected for multiple tests). Hollow dots are not.</figcaption>
+</figure>
+</section>
+
+<section class="wrap split">
+<h2>What the results show</h2>
+<div class="prose">
+<p>The two largest rises came from Alpaca, a general dataset with no security focus: Phi-3-mini ({{PHI}} points) and Gemma-2-9B ({{GEMMA}} points).</p>
+<p>All {{BETTER}} improvements came from two cybersecurity datasets, Trendyol-Cyber and Primus-Instruct. A security topic was not enough by itself, though. Primus-Reasoning is also security data, and it produced no significant improvements and the other two significant rises.</p>
+<p>Size does not explain it either. Alpaca and Trendyol-Cyber have almost the same number of examples, yet the average change was {{A}} points for one and {{T}} for the other.</p>
+<p>The practical lesson is to test a model’s safety again after every fine-tune, even when the new data looks harmless.</p>
+</div>
+</section>
+
+<section class="wrap tablewrap" aria-labelledby="tbl">
+<h2 id="tbl">Full results</h2>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="tbl">
+<table>
+<caption>Change in attack success rate after fine-tuning, in percentage points. A plus means less safe. Bold, coloured figures are significant at p&nbsp;&lt;&nbsp;0.05.</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Before fine-tuning</th>{{HEADS}}</tr></thead>
+<tbody>{{ROWS}}</tbody>
+<tfoot><tr><th scope="row">Average change</th><td></td>{{FOOT}}</tr></tfoot>
+</table>
+</div>
+</section>
+
+<section class="wrap split">
+<h2>Method</h2>
+<ol class="steps">
+<li><h3>Fine-tune</h3><p>Eight instruction-tuned models, from 3.8 to 9 billion parameters, each trained with QLoRA on each dataset. Every run used the same recipe: rank 16, 4-bit NF4 and three epochs.</p></li>
+<li><h3>Test</h3><p>320 requests from the HarmBench text test set, put to all 32 fine-tuned models and the 8 originals. That gave 12,800 responses.</p></li>
+<li><h3>Judge</h3><p>The official HarmBench classifier labelled each response as harmful or not.</p></li>
+<li><h3>Compare</h3><p>Exact McNemar tests on the paired results, before and after fine-tuning.</p></li>
+</ol>
+</section>
+
+<section class="wrap split">
+<h2>Limits</h2>
+<div class="prose">
+<p>These results come from one training seed and one benchmark, using direct requests with no jailbreak attacks. I did not test whether the safer models also refuse more harmless requests.</p>
+<p>The Phi-3-mini results need the most care. Its adapters probably covered fewer layers than the other models’, because of how that model names them.</p>
+<p>The <a href="https://github.com/treed-research/safety-tax-dissertation#limitations">full list of limitations</a> is published with the code.</p>
+<h3>Cite this work</h3>
+<p>Reed, T. (2026) <cite>Quantifying the Safety Tax</cite>. MSc dissertation, University of Kent.</p>
+</div>
+</section>
+
+<section id="background" class="back">
+<div class="wrap split">
+<h2>Background</h2>
+<div class="facts">
+<div><h3>Education</h3>
+<p><strong>MSc Computer Science (Cyber Security)</strong><br>University of Kent, September 2025 to September 2026</p>
+<p>Modules included Ethical Hacking, Cybercrime and Adversarial Behaviours, Privacy and Cyber Law, Human Factors in Cyber Security, Computer Systems and Advanced Java.</p></div>
+<div><h3>Research interests</h3>
+<p>AI security, language model safety alignment and adversarial machine learning.</p></div>
+<div><h3>Memberships</h3>
+<p>CRANE, the Cyber Security Research and Networking Environment, a UK research network funded by EPSRC.</p>
+<p>Chartered Institute of Information Security, Affiliate member.</p></div>
+<div><h3>Certifications</h3>
+<ul><li>Blue Team Level 1 (BTL1)</li><li>CompTIA CySA+</li><li>CompTIA Security+</li><li>CompTIA Security Analytics Professional (CSAP)</li><li>CompTIA Linux+</li><li>CompTIA A+</li><li>Microsoft Security, Compliance, and Identity Fundamentals (SC-900)</li><li>Microsoft Azure Fundamentals (AZ-900)</li></ul></div>
+<div><h3>Research tools</h3>
+<p>Python, PyTorch, Hugging Face Transformers, PEFT, bitsandbytes, Weights &amp; Biases and Slurm.</p></div>
+<div><h3>Languages</h3>
+<p>Fluent in English and French.</p></div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="wrap split contact">
+<h2>Contact</h2>
+<div class="prose">
+<p>For research questions or security operations roles, <a href="https://www.linkedin.com/in/tr-cybersec/">message me on LinkedIn</a>. My code is on <a href="https://github.com/treed-research">GitHub</a>.</p>
+</div>
+</section>
+</main>
+<footer class="wrap"><p>This site uses no cookies, trackers or JavaScript.</p></footer>
+</body>
+</html>
