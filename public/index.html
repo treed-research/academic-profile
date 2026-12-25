@@ -26,11 +26,12 @@
 <p class="name"><a href="/">Thomas Reed</a></p>
 <p class="role">MSc Computer Science (Cyber Security), University of Kent</p>
 </div>
-<nav aria-label="Main"><a href="/#about">About</a><a href="/#research">Dissertation</a><a href="/research">Full results</a><a href="/#education">Education</a></nav>
+<nav aria-label="Main"><a href="/#about">About</a><a href="/#research">Dissertation</a><a href="/research">Full results</a><a href="/#check">Check your model</a><a href="/#education">Education</a></nav>
 <div class="reach">
-<a class="btn" href="https://www.linkedin.com/in/tr-cybersec/">Contact me on LinkedIn</a>
-<a href="https://github.com/treed-research">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/tr-cybersec/">Contact on LinkedIn</a>
+<a class="btn ghost" href="https://github.com/treed-research">Code on GitHub</a>
 </div>
+<img class="mark" src="/mark.svg" width="24" height="19" alt="">
 </header>
 <main id="main">
 <section id="about">
@@ -60,15 +61,22 @@
 <li>Why did one cyber security dataset not make models safer when the other two did?</li>
 </ul>
 </section>
+<section id="check">
+<h2>How to check your own model</h2>
+<p>If you fine-tune a language model, these are the steps I would take from this study.</p>
+<ol>
+<li><strong>Test it before you train.</strong> Without a starting score, you cannot tell what the training changed. The original models in my study complied with anything from 12.8% to 62.5% of harmful requests.</li>
+<li><strong>Ask the same questions again afterwards.</strong> Use the same requests and the same judge, so the two scores can be compared.</li>
+<li><strong>Do not trust the topic of the data.</strong> Harmless general data caused my two largest losses, and one of the three security datasets did not help.</li>
+<li><strong>Check that the change is real.</strong> A paired test, such as McNemar’s, shows whether a difference is bigger than chance.</li>
+<li><strong>Test harmless requests too.</strong> A model that refuses everything looks safe but is no use. I did not measure this, and it is the first thing I would add.</li>
+</ol>
+</section>
 <section id="education">
 <h2>Education</h2>
 <h3>MSc Computer Science (Cyber Security)</h3>
 <p class="meta">University of Kent, 2025 to 2026</p>
-<p>Modules included Ethical Hacking, Cybercrime and Adversarial Behaviours, Privacy and Cyber Law, and Human Factors in Cyber Security.</p>
-<h3>Professional training</h3>
-<p>Blue Team Level 1, CompTIA CySA+ and CompTIA Security+.</p>
-<h3>Memberships</h3>
-<p>CRANE, a UK cyber security research network funded by EPSRC, and the Chartered Institute of Information Security (Affiliate).</p>
+<p>I am also a member of CRANE, a UK cyber security research network funded by EPSRC. My certifications are on <a href="https://www.linkedin.com/in/tr-cybersec/">LinkedIn</a>.</p>
 </section>
 
 </main>
