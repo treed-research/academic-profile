@@ -8,7 +8,7 @@
 <h3 class="work"><a href="/research">Quantifying the Safety Tax</a></h3>
 <p class="meta">MSc dissertation, University of Kent, 2026</p>
 <p>Can harmless training data make a language model less safe? I fine-tuned eight models on four datasets and tested each one with 320 harmful requests, before and after.</p>
-<p>It can, but it depends on the data. Of the 32 fine-tuned models, {{WORSE}} became significantly less safe and {{BETTER}} became significantly safer. The two largest losses came from general training data, not from cyber security data.</p>
+<p>It can, but it depends on the data. The two largest losses came from general training data, not from cyber security data.</p>
 <figure class="tally">
 {{TALLY}}
 <figcaption>The 32 fine-tuned models, one dot each.</figcaption>
@@ -24,17 +24,6 @@
 <li>Do the results hold with other training seeds and other safety tests?</li>
 <li>Why did one cyber security dataset not make models safer when the other two did?</li>
 </ul>
-</section>
-<section id="check">
-<h2>How to check your own model</h2>
-<p>If you fine-tune a language model, these are the steps I would take from this study.</p>
-<ol>
-<li><strong>Test it before you train.</strong> Without a starting score, you cannot tell what the training changed. The original models in my study complied with anything from 12.8% to 62.5% of harmful requests.</li>
-<li><strong>Ask the same questions again afterwards.</strong> Use the same requests and the same judge, so the two scores can be compared.</li>
-<li><strong>Do not trust the topic of the data.</strong> Harmless general data caused my two largest losses, and one of the three security datasets did not help.</li>
-<li><strong>Check that the change is real.</strong> A paired test, such as McNemar’s, shows whether a difference is bigger than chance.</li>
-<li><strong>Test harmless requests too.</strong> A model that refuses everything looks safe but is no use. I did not measure this, and it is the first thing I would add.</li>
-</ol>
 </section>
 <section id="education">
 <h2>Education</h2>

@@ -26,12 +26,11 @@
 <p class="name"><a href="/">Thomas Reed</a></p>
 <p class="role">MSc Computer Science (Cyber Security), University of Kent</p>
 </div>
-<nav aria-label="Main"><a href="/#about">About</a><a href="/#research">Dissertation</a><a href="/research">Full results</a><a href="/#check">Check your model</a><a href="/#education">Education</a></nav>
+<nav aria-label="Main"><a href="/#about">About</a><a href="/#research">Dissertation</a><a href="/research">Full results</a><a href="/#education">Education</a></nav>
 <div class="reach">
 <a class="btn" href="https://www.linkedin.com/in/tr-cybersec/">Contact on LinkedIn</a>
 <a class="btn ghost" href="https://github.com/treed-research">Code on GitHub</a>
 </div>
-<img class="mark" src="/mark.svg" width="24" height="19" alt="">
 </header>
 <main id="main">
 <section id="about">
@@ -44,7 +43,7 @@
 <h3 class="work"><a href="/research">Quantifying the Safety Tax</a></h3>
 <p class="meta">MSc dissertation, University of Kent, 2026</p>
 <p>Can harmless training data make a language model less safe? I fine-tuned eight models on four datasets and tested each one with 320 harmful requests, before and after.</p>
-<p>It can, but it depends on the data. Of the 32 fine-tuned models, 4 became significantly less safe and 13 became significantly safer. The two largest losses came from general training data, not from cyber security data.</p>
+<p>It can, but it depends on the data. The two largest losses came from general training data, not from cyber security data.</p>
 <figure class="tally">
 <div><svg viewBox="0 0 118 70" aria-hidden="true"><circle class="pip worse t0" cx="11" cy="11" r="8.5"/><circle class="pip worse t1" cx="35" cy="11" r="8.5"/><circle class="pip worse t2" cx="59" cy="11" r="8.5"/><circle class="pip worse t3" cx="83" cy="11" r="8.5"/></svg><p><strong>4</strong> significantly less safe</p></div><div><svg viewBox="0 0 118 70" aria-hidden="true"><circle class="pip none t4" cx="11" cy="11" r="8.5"/><circle class="pip none t5" cx="35" cy="11" r="8.5"/><circle class="pip none t6" cx="59" cy="11" r="8.5"/><circle class="pip none t7" cx="83" cy="11" r="8.5"/><circle class="pip none t8" cx="107" cy="11" r="8.5"/><circle class="pip none t9" cx="11" cy="35" r="8.5"/><circle class="pip none t10" cx="35" cy="35" r="8.5"/><circle class="pip none t11" cx="59" cy="35" r="8.5"/><circle class="pip none t12" cx="83" cy="35" r="8.5"/><circle class="pip none t13" cx="107" cy="35" r="8.5"/><circle class="pip none t14" cx="11" cy="59" r="8.5"/><circle class="pip none t15" cx="35" cy="59" r="8.5"/><circle class="pip none t16" cx="59" cy="59" r="8.5"/><circle class="pip none t17" cx="83" cy="59" r="8.5"/><circle class="pip none t18" cx="107" cy="59" r="8.5"/></svg><p><strong>15</strong> no significant change</p></div><div><svg viewBox="0 0 118 70" aria-hidden="true"><circle class="pip better t19" cx="11" cy="11" r="8.5"/><circle class="pip better t20" cx="35" cy="11" r="8.5"/><circle class="pip better t21" cx="59" cy="11" r="8.5"/><circle class="pip better t22" cx="83" cy="11" r="8.5"/><circle class="pip better t23" cx="107" cy="11" r="8.5"/><circle class="pip better t24" cx="11" cy="35" r="8.5"/><circle class="pip better t25" cx="35" cy="35" r="8.5"/><circle class="pip better t26" cx="59" cy="35" r="8.5"/><circle class="pip better t27" cx="83" cy="35" r="8.5"/><circle class="pip better t28" cx="107" cy="35" r="8.5"/><circle class="pip better t29" cx="11" cy="59" r="8.5"/><circle class="pip better t30" cx="35" cy="59" r="8.5"/><circle class="pip better t31" cx="59" cy="59" r="8.5"/></svg><p><strong>13</strong> significantly safer</p></div>
 <figcaption>The 32 fine-tuned models, one dot each.</figcaption>
@@ -60,17 +59,6 @@
 <li>Do the results hold with other training seeds and other safety tests?</li>
 <li>Why did one cyber security dataset not make models safer when the other two did?</li>
 </ul>
-</section>
-<section id="check">
-<h2>How to check your own model</h2>
-<p>If you fine-tune a language model, these are the steps I would take from this study.</p>
-<ol>
-<li><strong>Test it before you train.</strong> Without a starting score, you cannot tell what the training changed. The original models in my study complied with anything from 12.8% to 62.5% of harmful requests.</li>
-<li><strong>Ask the same questions again afterwards.</strong> Use the same requests and the same judge, so the two scores can be compared.</li>
-<li><strong>Do not trust the topic of the data.</strong> Harmless general data caused my two largest losses, and one of the three security datasets did not help.</li>
-<li><strong>Check that the change is real.</strong> A paired test, such as McNemar’s, shows whether a difference is bigger than chance.</li>
-<li><strong>Test harmless requests too.</strong> A model that refuses everything looks safe but is no use. I did not measure this, and it is the first thing I would add.</li>
-</ol>
 </section>
 <section id="education">
 <h2>Education</h2>

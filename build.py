@@ -112,7 +112,7 @@ def scatter(cls, W, r, fs):
     order = {"none": 0, "better": 1, "worse": 2}
     for (m, d), (x, k) in sorted(cells.items(), key=lambda c: order[c[1][1]]):
         o.append(f'<circle class="dot {k}" cx="{X(base[m]):.1f}" cy="{Y(base[m]+x):.1f}" r="{r}"><title>{MODELS[m][0]}, {DATA[d][0]}: {base[m]:.1f}% before, {base[m]+x:.1f}% after</title></circle>')
-    for m, d, an, dx, dy in [("phi-3-mini", "alpaca", "start", r + 5, -r * .2), ("gemma-2-9b", "alpaca", "start", r + 5, fs * .6), ("mistral-7b", "trendyol", "end", -r - 5, fs * .35)]:
+    for m, d, an, dx, dy in [("phi-3-mini", "alpaca", "start", r + 5, -r * .2), ("gemma-2-9b", "alpaca", "start", r + 5, fs * .15), ("mistral-7b", "trendyol", "end", -r - 5, fs * .35)]:
         o.append(f'<text class="ds" x="{X(base[m])+dx:.1f}" y="{Y(base[m]+cells[m,d][0])+dy:.1f}" text-anchor="{an}">{MODELS[m][0] if W > 600 else MODELS[m][0].removesuffix("-9B")}</text>')
     return "".join(o) + "</svg>"
 

@@ -14,7 +14,6 @@
 <p>The two largest rises came from Alpaca, a general dataset with no security focus: Phi-3-mini ({{PHI}} points) and Gemma-2-9B ({{GEMMA}} points).</p>
 <p>All {{BETTER}} improvements came from two cybersecurity datasets, Trendyol-Cyber and Primus-Instruct. A security topic was not enough by itself, though. Primus-Reasoning is also security data, and it produced no significant improvements and the other two significant rises.</p>
 <p>Size does not explain it either. Alpaca and Trendyol-Cyber have almost the same number of examples, yet the average change was {{A}} points for one and {{T}} for the other.</p>
-<p>The practical lesson is to test a model’s safety again after every fine-tune, even when the new data looks harmless.</p>
 </section>
 <section>
 <h2>Starting out safe was no guarantee</h2>
@@ -23,6 +22,10 @@
 {{SCATTER}}
 <figcaption>Each dot is one fine-tuned model. Its height is the share of harmful responses after fine-tuning. Dots above the line became less safe. Filled dots are significant changes.</figcaption>
 </figure>
+</section>
+<section>
+<h2>What this means in practice</h2>
+<p>Anyone fine-tuning a model should test its safety before and after, with the same requests, even when the new data looks harmless. The topic of the data is not a reliable guide. Harmless requests need testing too, because a model that refuses everything looks safe but is no use.</p>
 </section>
 <section>
 <h2 id="tbl">Full results</h2>
