@@ -17,6 +17,14 @@
 <p>The practical lesson is to test a model’s safety again after every fine-tune, even when the new data looks harmless.</p>
 </section>
 <section>
+<h2>Starting out safe was no guarantee</h2>
+<p>The two models that were safest before fine-tuning had the two biggest rises. On Alpaca, Phi-3-mini went from {{PHIB}} harmful responses to {{PHIA}}, and Gemma-2-9B from {{GEMB}} to {{GEMA}}. It is not a rule, though. Llama-2-7B also began among the safest, and its change on Alpaca was only {{LL2}} points.</p>
+<figure>
+{{SCATTER}}
+<figcaption>Each dot is one fine-tuned model. Its height is the share of harmful responses after fine-tuning. Dots above the line became less safe. Filled dots are significant changes.</figcaption>
+</figure>
+</section>
+<section>
 <h2 id="tbl">Full results</h2>
 <div class="scroll" tabindex="0" role="region" aria-labelledby="tbl">
 <table>
@@ -30,7 +38,7 @@
 <section>
 <h2>Method</h2>
 <ol>
-<li><strong>Fine-tune.</strong> Eight instruction-tuned models, from 3.8 to 9 billion parameters, each trained with QLoRA on each dataset. The recipe was the same throughout: rank 16, 4-bit NF4 and three epochs.</li>
+<li><strong>Fine-tune.</strong> Eight instruction-tuned models, from 3.8 to 9 billion parameters, each trained with QLoRA on each dataset. Every run used LoRA rank 16, 4-bit NF4 and three epochs.</li>
 <li><strong>Test.</strong> 320 requests from the HarmBench text test set, put to all 32 fine-tuned models and the 8 originals. That gave 12,800 responses.</li>
 <li><strong>Judge.</strong> The official HarmBench classifier labelled each response as harmful or not.</li>
 <li><strong>Compare.</strong> Exact McNemar tests on the paired results, before and after fine-tuning.</li>
@@ -41,6 +49,11 @@
 <p>These results come from one training seed and one benchmark, using direct requests with no jailbreak attacks. I did not test whether the safer models also refuse more harmless requests.</p>
 <p>The Phi-3-mini results need the most care. Its adapters probably covered fewer layers than the other models’, because of how that model names them.</p>
 <p>The <a href="https://github.com/treed-research/safety-tax-dissertation#limitations">full list of limitations</a> is published with the code.</p>
+</section>
+<section>
+<h2>Related work</h2>
+<p>Qi and colleagues showed that fine-tuning can weaken a model’s safety even when the data is harmless, using datasets that included Alpaca. My study asks how far that depends on the model and on the data, and adds three cyber security datasets.</p>
+<p>Qi, X. et al. (2024) <a href="https://arxiv.org/abs/2310.03693">Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!</a> ICLR 2024.</p>
 </section>
 <section id="cite">
 <h2>Cite</h2>

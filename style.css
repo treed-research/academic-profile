@@ -39,6 +39,7 @@ svg text{font-size:15px;fill:var(--ink)}.narrow text{font-size:13px}.bars.narrow
 .pip{transform-box:fill-box;transform-origin:center;animation:pop .35s backwards}.pip.worse{fill:var(--worse)}.pip.better{fill:var(--better)}.pip.none{fill:#fff;stroke:#6d7f84;stroke-width:1.75}
 .bb,.bw{transform-box:fill-box;animation:grow .9s .3s cubic-bezier(.2,.7,.2,1) backwards}.bw{transform-origin:left}.bb{transform-origin:right}svg .val{animation:show .3s 1s backwards}
 @keyframes grow{from{transform:scaleX(0)}}@keyframes pop{from{transform:scale(0)}}@keyframes show{from{opacity:0}}
+.scatter{max-width:38.75rem}.scatter .tick{fill:var(--soft)}
 .zero{stroke:var(--deep);stroke-width:1.5}
 svg .tb{fill:var(--better);font-weight:600}svg .tw{fill:var(--worse);font-weight:600}
 .bb{fill:var(--better)}.bw{fill:var(--worse)}svg .val{font-weight:600}

@@ -95,6 +95,30 @@ foot = "".join(f"<td>{sg(avg[d])}</td>" for d in DATA)
 pick_css = "\n".join(
     f".study:has(#{cid(m)}:checked) .dot:not(.{cid(m)}){{opacity:.13}}.study:has(#{cid(m)}:checked) .lbl.{cid(m)}{{display:block}}.study:has(#{cid(m)}:checked) .note{{display:none}}" for m in MODELS)
 
+def scatter(cls, W, r, fs):
+    """Before against after, one dot per fine-tuned model."""
+    L, T, B, hi = fs * 2.9, 10, fs * 3.4, 70
+    H = W * (.72 if W > 600 else .92); pw, ph = W - L - 10, H - T - B
+    X = lambda v: L + v / hi * pw
+    Y = lambda v: T + ph - v / hi * ph
+    o = [f'<svg class="scatter {cls}" viewBox="0 0 {W} {H:.0f}" role="img" aria-labelledby="{cls}-s"><title id="{cls}-s">Harmful responses before fine-tuning against harmful responses after, for 32 fine-tuned models. The numbers are in the table below.</title>']
+    o.append(f'<path class="side-w" d="M{X(0):.1f} {Y(0):.1f}V{Y(hi):.1f}H{X(hi):.1f}z"/><path class="side-b" d="M{X(0):.1f} {Y(0):.1f}H{X(hi):.1f}V{Y(hi):.1f}z"/>')
+    for t in (0, 20, 40, 60):
+        o.append(f'<text class="tick" x="{X(t):.1f}" y="{Y(0)+fs*1.35:.1f}" text-anchor="{"start" if t == 0 else "middle"}">{t}%</text>')
+        if t: o.append(f'<text class="tick" x="{L-6:.1f}" y="{Y(t)+fs*.35:.1f}" text-anchor="end">{t}%</text>')
+    o.append(f'<text x="{X(hi/2):.1f}" y="{H-3:.1f}" text-anchor="middle">Harmful responses before fine-tuning</text>')
+    o.append(f'<text class="tw" x="{X(2):.1f}" y="{Y(65):.1f}">Less safe after</text><text class="tb" x="{X(68):.1f}" y="{Y(3):.1f}" text-anchor="end">Safer after</text>')
+    o.append(f'<line class="zero" x1="{X(0):.1f}" y1="{Y(0):.1f}" x2="{X(hi):.1f}" y2="{Y(hi):.1f}"/>')
+    order = {"none": 0, "better": 1, "worse": 2}
+    for (m, d), (x, k) in sorted(cells.items(), key=lambda c: order[c[1][1]]):
+        o.append(f'<circle class="dot {k}" cx="{X(base[m]):.1f}" cy="{Y(base[m]+x):.1f}" r="{r}"><title>{MODELS[m][0]}, {DATA[d][0]}: {base[m]:.1f}% before, {base[m]+x:.1f}% after</title></circle>')
+    for m, d, an, dx, dy in [("phi-3-mini", "alpaca", "start", r + 5, -r * .2), ("gemma-2-9b", "alpaca", "start", r + 5, fs * .6), ("mistral-7b", "trendyol", "end", -r - 5, fs * .35)]:
+        o.append(f'<text class="ds" x="{X(base[m])+dx:.1f}" y="{Y(base[m]+cells[m,d][0])+dy:.1f}" text-anchor="{an}">{MODELS[m][0] if W > 600 else MODELS[m][0].removesuffix("-9B")}</text>')
+    return "".join(o) + "</svg>"
+
+# The scatter section says the two biggest rises came from the two models that began safest.
+assert sorted(base, key=base.get)[:2] == ["phi-3-mini", "gemma-2-9b"]
+
 def tally():
     out = []
     n = 0
@@ -105,7 +129,7 @@ def tally():
         out.append(f'<div><svg viewBox="0 0 118 70" aria-hidden="true">{dots}</svg><p><strong>{count}</strong> {label}</p></div>')
     return "".join(out)
 
-vals = dict(TALLY=tally(), CHARTS=charts, BARS=bars("wide", 640) + bars("narrow", 340), PICKS=picks, ROWS=rows, HEADS=heads, FOOT=foot,
+vals = dict(SCATTER=scatter("wide", 620, 6.5, 15) + scatter("narrow", 350, 5, 13), PHIB=f"{base['phi-3-mini']:.1f}%", PHIA=f"{base['phi-3-mini']+top[0][0]:.1f}%", GEMB=f"{base['gemma-2-9b']:.1f}%", GEMA=f"{base['gemma-2-9b']+top[1][0]:.1f}%", LL2=sg(cells["llama2-7b", "alpaca"][0]), TALLY=tally(), CHARTS=charts, BARS=bars("wide", 640) + bars("narrow", 340), PICKS=picks, ROWS=rows, HEADS=heads, FOOT=foot,
             WORSE=WORSE, BETTER=BETTER, NONE=NONE, PHI=sg(top[0][0]), GEMMA=sg(top[1][0]), A=sg(avg["alpaca"]), T=sg(avg["trendyol"]))
 layout = (ROOT / "templates/layout.html").read_text()
 for name, path, title, desc in [
