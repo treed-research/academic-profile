@@ -9,6 +9,10 @@
 <p class="meta">MSc dissertation, University of Kent, 2026</p>
 <p>Can harmless training data make a language model less safe? I fine-tuned eight models on four datasets and tested each one with 320 harmful requests, before and after.</p>
 <p>It can, but it depends on the data. Of the 32 fine-tuned models, {{WORSE}} became significantly less safe and {{BETTER}} became significantly safer. The two largest losses came from general training data, not from cyber security data.</p>
+<figure class="tally">
+{{TALLY}}
+<figcaption>The 32 fine-tuned models, one dot each.</figcaption>
+</figure>
 <figure>
 {{BARS}}
 <figcaption>Average change in harmful responses across eight models, in percentage points. Alpaca is general data. The other three are cyber security data.</figcaption>

@@ -42,7 +42,7 @@
       "headers": [
         {
           "key": "X-Robots-Tag",
-          "value": "noai, noimageai"
+          "value": "noai, noimageai, noimageindex"
         },
         {
           "key": "Referrer-Policy",

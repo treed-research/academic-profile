@@ -95,7 +95,17 @@ foot = "".join(f"<td>{sg(avg[d])}</td>" for d in DATA)
 pick_css = "\n".join(
     f".study:has(#{cid(m)}:checked) .dot:not(.{cid(m)}){{opacity:.13}}.study:has(#{cid(m)}:checked) .lbl.{cid(m)}{{display:block}}.study:has(#{cid(m)}:checked) .note{{display:none}}" for m in MODELS)
 
-vals = dict(CHARTS=charts, BARS=bars("wide", 640) + bars("narrow", 340), PICKS=picks, ROWS=rows, HEADS=heads, FOOT=foot,
+def tally():
+    out = []
+    n = 0
+    for kind, count, label in [("worse", WORSE, "significantly less safe"), ("none", NONE, "no significant change"), ("better", BETTER, "significantly safer")]:
+        dots = ""
+        for i in range(count):
+            dots += f'<circle class="pip {kind} t{n}" cx="{11 + i % 5 * 24}" cy="{11 + i // 5 * 24}" r="8.5"/>'; n += 1
+        out.append(f'<div><svg viewBox="0 0 118 70" aria-hidden="true">{dots}</svg><p><strong>{count}</strong> {label}</p></div>')
+    return "".join(out)
+
+vals = dict(TALLY=tally(), CHARTS=charts, BARS=bars("wide", 640) + bars("narrow", 340), PICKS=picks, ROWS=rows, HEADS=heads, FOOT=foot,
             WORSE=WORSE, BETTER=BETTER, NONE=NONE, PHI=sg(top[0][0]), GEMMA=sg(top[1][0]), A=sg(avg["alpaca"]), T=sg(avg["trendyol"]))
 layout = (ROOT / "templates/layout.html").read_text()
 for name, path, title, desc in [
@@ -107,5 +117,5 @@ for name, path, title, desc in [
         page = page.replace("{{" + k + "}}", str(v))
     assert not re.search(r"\{\{[A-Z]+\}\}", page)
     (ROOT / f"public/{name}.html").write_text(page)
-(ROOT / "public/style.css").write_text((ROOT / "style.css").read_text() + "\n" + pick_css + "\n")
+(ROOT / "public/style.css").write_text((ROOT / "style.css").read_text() + "\n" + pick_css + "\n" + "".join(f".t{i}{{animation-delay:{250 + i * 25}ms}}" for i in range(32)) + "\n")
 print("built", WORSE, BETTER, NONE, {d: sg(a) for d, a in avg.items()})
