@@ -7,27 +7,27 @@
   "redirects": [
     {
       "source": "/study",
-      "destination": "/#background",
+      "destination": "/#education",
       "permanent": false
     },
     {
       "source": "/work",
-      "destination": "/#research",
+      "destination": "/research",
       "permanent": false
     },
     {
       "source": "/method",
-      "destination": "/#research",
+      "destination": "/research",
       "permanent": false
     },
     {
       "source": "/about",
-      "destination": "/#background",
+      "destination": "/",
       "permanent": false
     },
     {
       "source": "/contact",
-      "destination": "/#contact",
+      "destination": "/",
       "permanent": false
     },
     {
@@ -86,5 +86,6 @@
         }
       ]
     }
-  ]
+  ],
+  "cleanUrls": true
 }

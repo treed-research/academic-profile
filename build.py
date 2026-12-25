@@ -1,4 +1,4 @@
-"""Builds public/index.html from data/asr_summary.csv, so every figure on the
+"""Builds the pages in public/ from data/asr_summary.csv, so every figure on the
 page comes from the dissertation's results file. Run: python3 build.py"""
 import csv, html
 from pathlib import Path
@@ -71,7 +71,20 @@ def chart(cls, W, r, rowh, head, fs):
     o.append(f'<line class="zero" x1="{X(0):.1f}" x2="{X(0):.1f}" y1="0" y2="{H}"/></svg>')
     return "".join(o)
 
-charts = chart("wide", 1120, 10, 104, 48, 17) + chart("narrow", 360, 6.5, 84, 36, 13)
+def bars(cls, W):
+    lo, hi = -21, 12
+    X = lambda v: (v - lo) / (hi - lo) * W
+    o = [f'<svg class="bars {cls}" viewBox="0 0 {W} 236" role="img" aria-labelledby="{cls}-b"><title id="{cls}-b">Average change in harmful responses across eight models: ' + ", ".join(f"{DATA[d][0]} {sg(avg[d])} points" for d in DATA) + '.</title>']
+    o.append(f'<text class="tb" x="{X(0)-10:.1f}" y="15" text-anchor="end">Safer</text><text class="tw" x="{X(0)+10:.1f}" y="15">Less safe</text>')
+    for i, d in enumerate(DATA):
+        y, v = 30 + i * 52, avg[d]; a, z = sorted((X(0), X(v)))
+        o.append(f'<rect class="{"bw" if v > 0 else "bb"}" x="{a:.1f}" y="{y}" width="{z-a:.1f}" height="36"/>')
+        o.append(f'<text class="val" x="{X(v)+(9 if v>0 else -9):.1f}" y="{y+24}" text-anchor="{"start" if v>0 else "end"}">{sg(v)}</text>')
+        o.append(f'<text x="{X(0)+(-10 if v>0 else 10):.1f}" y="{y+24}" text-anchor="{"end" if v>0 else "start"}">{DATA[d][0]}</text>')
+    o.append(f'<line class="zero" x1="{X(0):.1f}" x2="{X(0):.1f}" y1="0" y2="232"/></svg>')
+    return "".join(o)
+
+charts = chart("wide", 760, 7.5, 94, 38, 15) + chart("narrow", 360, 6.5, 84, 36, 13)
 picks = '<label><input type="radio" name="model" id="m-all" checked><span>All models</span></label>' + "".join(
     f'<label><input type="radio" name="model" id="{cid(m)}"><span>{MODELS[m][0]}</span></label>' for m in MODELS)
 word = {"worse": "significantly less safe", "better": "significantly safer", "none": "no significant change"}
@@ -82,11 +95,17 @@ foot = "".join(f"<td>{sg(avg[d])}</td>" for d in DATA)
 pick_css = "\n".join(
     f".study:has(#{cid(m)}:checked) .dot:not(.{cid(m)}){{opacity:.13}}.study:has(#{cid(m)}:checked) .lbl.{cid(m)}{{display:block}}.study:has(#{cid(m)}:checked) .note{{display:none}}" for m in MODELS)
 
-page = (ROOT / "template.html").read_text()
-for k, v in dict(CHARTS=charts, PICKS=picks, ROWS=rows, HEADS=heads, FOOT=foot, WORSE=WORSE, BETTER=BETTER, NONE=NONE,
-                 PHI=sg(top[0][0]), GEMMA=sg(top[1][0]), A=sg(avg["alpaca"]), T=sg(avg["trendyol"])).items():
-    page = page.replace("{{" + k + "}}", str(v))
-assert "{{" not in page
-(ROOT / "public/index.html").write_text(page)
+vals = dict(CHARTS=charts, BARS=bars("wide", 640) + bars("narrow", 340), PICKS=picks, ROWS=rows, HEADS=heads, FOOT=foot,
+            WORSE=WORSE, BETTER=BETTER, NONE=NONE, PHI=sg(top[0][0]), GEMMA=sg(top[1][0]), A=sg(avg["alpaca"]), T=sg(avg["trendyol"]))
+layout = (ROOT / "templates/layout.html").read_text()
+for name, path, title, desc in [
+    ("index", "", "Thomas Reed, AI security research", "MSc Computer Science (Cyber Security), University of Kent. Research on how training changes the safety of language models."),
+    ("research", "research", "Quantifying the Safety Tax, Thomas Reed", "Does harmless training data make a language model less safe? Results from 32 fine-tuned models."),
+]:
+    page = layout.replace("{{MAIN}}", (ROOT / f"templates/{name}.html").read_text())
+    for k, v in dict(vals, PATH=path, TITLE=title, DESC=desc).items():
+        page = page.replace("{{" + k + "}}", str(v))
+    assert "{{" not in page
+    (ROOT / f"public/{name}.html").write_text(page)
 (ROOT / "public/style.css").write_text((ROOT / "style.css").read_text() + "\n" + pick_css + "\n")
 print("built", WORSE, BETTER, NONE, {d: sg(a) for d, a in avg.items()})
