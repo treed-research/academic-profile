@@ -14,7 +14,7 @@ a{color:var(--better);text-decoration-thickness:1px;text-underline-offset:.2em}a
 .panel a{color:#fff}
 .name{font:500 1.75rem/1.15 Gelasio,Georgia,serif}.name a{text-decoration:none}
 .role{margin-top:.4rem;line-height:1.4}
-.mark{margin-top:auto;width:5rem;height:auto}
+.mark{margin-top:auto;width:4.25rem;height:auto}
 nav{margin-top:1.25rem;display:grid;justify-items:start;gap:.15rem}
 nav a{text-decoration:none;padding-block:.25rem}nav a:hover{text-decoration:underline;text-decoration-color:var(--gold)}
 .reach{margin-top:1.75rem;display:grid;gap:.6rem}
