@@ -9,7 +9,7 @@ a{color:var(--better);text-decoration-thickness:1px;text-underline-offset:.2em}a
 :focus-visible{outline:3px solid var(--better);outline-offset:3px}.panel :focus-visible{outline-color:var(--gold)}
 .skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:2}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.panel{background:var(--deep);color:#dde5f2;padding:2.25rem 1.75rem 1.75rem;position:sticky;top:0;height:100vh;min-height:40rem;display:flex;flex-direction:column}
+.panel{background:var(--deep);color:#dde5f2;padding:2.25rem 1.75rem 1.75rem;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
 .photo{display:block;width:8.5rem;height:8.5rem;object-fit:cover;border-radius:50%;margin-bottom:1.25rem;flex:none}
 .panel a{color:#fff}
 .name{font:500 1.75rem/1.15 Gelasio,Georgia,serif}.name a{text-decoration:none}
@@ -70,4 +70,9 @@ tfoot th,tfoot td{font-weight:600;border-bottom:0}
 .linked ul+p{margin-top:1.5rem}
 .swipe{display:none;color:var(--soft);font-size:.95rem}
 @media(max-width:42.5rem){.swipe{display:block}}
-@media(max-width:22.5rem){.reach{grid-template-columns:1fr}}
+@media(max-width:24rem){.reach{grid-template-columns:1fr}}
+.after{margin-top:1rem}
+@media(max-width:36rem){nav .top{display:none}nav{gap:0 1rem}}
+.ico{display:inline-block;width:1.15em;height:1.15em;margin-right:.4rem;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+p+.open{margin-top:.9rem}
+@media(max-width:26rem){.ico{margin-right:.25rem}}
