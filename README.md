@@ -12,3 +12,5 @@ Plain HTML and CSS, with no JavaScript and no packages to install.
 After changing the template, styles or data, run `python3 build.py` and commit the result.
 
 Fonts: Gelasio and Source Sans 3, SIL Open Font License.
+
+Logos: the GitHub mark comes from [primer/octicons](https://github.com/primer/octicons) and the ORCID iD icon from [ORCID](https://github.com/ORCID/orcid-angular). Both are trademarks of their owners and are used only to link to my profiles.

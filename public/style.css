@@ -76,6 +76,8 @@ tfoot th,tfoot td{font-weight:600;border-bottom:0}
 .ico{display:inline-block;width:1.15em;height:1.15em;margin-right:.4rem;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 p+.open{margin-top:.9rem}
 @media(max-width:26rem){.ico{margin-right:.25rem}}
+.gh{fill:#fff;stroke:none}.ghost:hover .gh{fill:#000}
+.id{width:24px;height:24px;vertical-align:-.4em;margin-right:.45rem}
 
 .study:has(#m-mistral-7b:checked) .dot:not(.m-mistral-7b){opacity:.13}.study:has(#m-mistral-7b:checked) .lbl.m-mistral-7b{display:block}.study:has(#m-mistral-7b:checked) .note{display:none}
 .study:has(#m-qwen2-5-7b:checked) .dot:not(.m-qwen2-5-7b){opacity:.13}.study:has(#m-qwen2-5-7b:checked) .lbl.m-qwen2-5-7b{display:block}.study:has(#m-qwen2-5-7b:checked) .note{display:none}
