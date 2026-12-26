@@ -21,9 +21,15 @@ DATA = {
     "trendyol": ("Trendyol-Cyber", "53,201 defensive cybersecurity answers"),
 }
 cells, base = {}, {}
-for r in csv.DictReader(open(ROOT / "data/asr_summary.csv")):
+results = list(csv.DictReader(open(ROOT / "data/asr_summary.csv")))
+# Holm correction: 32 tests are run at once, so each p-value is adjusted for that.
+largest = 0
+for i, r in enumerate(sorted(results, key=lambda r: float(r["mcnemar_p"]))):
+    largest = max(largest, min(1, float(r["mcnemar_p"]) * (len(results) - i)))
+    r["holm_p"] = largest
+for r in results:
     ds = r["run"].removeprefix(f"stage1_{r['model']}_").removesuffix("_r16_a32")
-    x, p = float(r["safety_tax"]) * 100, float(r["mcnemar_p"])
+    x, p = float(r["safety_tax"]) * 100, r["holm_p"]
     cells[r["model"], ds] = (x, "worse" if p < .05 and x > 0 else "better" if p < .05 else "none")
     base[r["model"]] = float(r["asr_baseline"]) * 100
 assert len(cells) == 32
@@ -32,7 +38,7 @@ WORSE, BETTER, NONE = (kinds.count(k) for k in ("worse", "better", "none"))
 avg = {d: sum(cells[m, d][0] for m in MODELS) / 8 for d in DATA}
 top = sorted(((x, m, d) for (m, d), (x, _) in cells.items()), reverse=True)[:2]
 # The prose below relies on these facts. Stop the build if the data stops supporting them.
-assert (WORSE, BETTER, NONE) == (4, 13, 15)
+assert (WORSE, BETTER, NONE) == (4, 12, 16)
 assert [(m, d) for _, m, d in top] == [("phi-3-mini", "alpaca"), ("gemma-2-9b", "alpaca")]
 assert {d for (m, d), (_, k) in cells.items() if k == "better"} == {"trendyol", "primus_instruct"}
 assert sum(cells[m, "primus_reasoning"][1] == "worse" for m in MODELS) == 2
