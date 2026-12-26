@@ -131,8 +131,8 @@ def tally():
     for kind, count, label in [("worse", WORSE, "significantly less safe"), ("none", NONE, "no significant change"), ("better", BETTER, "significantly safer")]:
         dots = ""
         for i in range(count):
-            dots += f'<circle class="pip {kind} t{n}" cx="{11 + i % 5 * 24}" cy="{11 + i // 5 * 24}" r="8.5"/>'; n += 1
-        out.append(f'<div><svg viewBox="0 0 118 70" aria-hidden="true">{dots}</svg><p><strong>{count}</strong> {label}</p></div>')
+            dots += f'<circle class="pip {kind} t{n}" cx="{11 + i % 6 * 24}" cy="{11 + i // 6 * 24}" r="8.5"/>'; n += 1
+        out.append(f'<div><svg viewBox="0 0 142 70" aria-hidden="true">{dots}</svg><p><strong>{count}</strong> {label}</p></div>')
     return "".join(out)
 
 vals = dict(SCATTER=scatter("wide", 620, 6.5, 15) + scatter("narrow", 350, 5, 13), PHIB=f"{base['phi-3-mini']:.1f}%", PHIA=f"{base['phi-3-mini']+top[0][0]:.1f}%", GEMB=f"{base['gemma-2-9b']:.1f}%", GEMA=f"{base['gemma-2-9b']+top[1][0]:.1f}%", LL2=sg(cells["llama2-7b", "alpaca"][0]), TALLY=tally(), CHARTS=charts, BARS=bars("wide", 640) + bars("narrow", 340), PICKS=picks, ROWS=rows, HEADS=heads, FOOT=foot,
