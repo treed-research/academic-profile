@@ -6,6 +6,17 @@
   "outputDirectory": "public",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "academic-profile-tau.vercel.app"
+        }
+      ],
+      "destination": "https://thomasreed.me/:path*",
+      "permanent": true
+    },
+    {
       "source": "/study",
       "destination": "/#education",
       "permanent": false

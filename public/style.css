@@ -78,6 +78,11 @@ p+.open{margin-top:.9rem}
 @media(max-width:26rem){.ico{margin-right:.25rem}}
 .gh{fill:#fff;stroke:none}.ghost:hover .gh{fill:#000}
 .id{width:24px;height:24px;vertical-align:-.4em;margin-right:.45rem}
+.role span{display:block}
+.btn,.orcid{display:flex;align-items:center;justify-content:center;gap:.5rem}
+.btn .ico,.orcid .id{flex:none;width:20px;height:20px;margin:0}
+@media(max-width:58rem){.orcid{justify-content:start;margin-top:.3rem}}
+@media(max-width:26rem){.panel .btn{font-size:1rem;gap:.4rem}}
 
 .study:has(#m-mistral-7b:checked) .dot:not(.m-mistral-7b){opacity:.13}.study:has(#m-mistral-7b:checked) .lbl.m-mistral-7b{display:block}.study:has(#m-mistral-7b:checked) .note{display:none}
 .study:has(#m-qwen2-5-7b:checked) .dot:not(.m-qwen2-5-7b){opacity:.13}.study:has(#m-qwen2-5-7b:checked) .lbl.m-qwen2-5-7b{display:block}.study:has(#m-qwen2-5-7b:checked) .note{display:none}
