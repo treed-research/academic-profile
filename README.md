@@ -1,6 +1,6 @@
 # Academic profile
 
-Personal academic site for Thomas Reed. Live at https://academic-profile-tau.vercel.app
+Personal academic site for Thomas Reed. Live at https://thomasreed.me
 
 Plain HTML and CSS, with no JavaScript and no packages to install.
 
