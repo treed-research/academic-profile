@@ -27,7 +27,7 @@ section.part{display:grid;grid-template-columns:14rem minmax(0,1fr);gap:0 clamp(
 section.part>*{grid-column:2;min-width:0}section.part>h2{grid-column:1;grid-row:1/span 30}
 .first{border-top:0!important}
 .lead{padding-block:clamp(1.5rem,4vw,3rem) 3rem}.lead h1{max-width:20ch}.lead .sub{font-size:1.25rem;line-height:1.4;margin-top:.9rem}.lead .meta+p{margin-top:1.4rem}
-.work{font-size:1.3rem;font-weight:500;line-height:1.25;letter-spacing:-.01em}
+.work{font-size:1.3rem;font-weight:500;line-height:1.25;letter-spacing:-.01em}.meta+.work{margin-top:1.25rem}
 .links{display:flex;flex-wrap:wrap;gap:.35rem 1.75rem;font-weight:500;margin-top:1.3rem!important;max-width:none}
 ul{list-style:none;padding:0;max-width:38rem}.open{border-top:1px solid var(--rule);margin-top:1.1rem}h2+.open{margin-top:0;border-top:0}h2+.open li:first-child{padding-top:0}.open li{padding-block:.7rem;border-bottom:1px solid var(--rule)}
 ol{padding-left:1.25rem}ol li+li{margin-top:.6rem}
