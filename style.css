@@ -99,6 +99,8 @@ a{transition:color .15s}
 .intro{min-height:calc(100svh - 7.75rem);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
 .intro .down{gap:.4rem;margin-top:clamp(2rem,6vh,4rem);align-self:flex-start;font-weight:500;display:inline-flex;align-items:center;min-height:2.75rem}
 @media(min-width:36.01rem){.intro{min-height:calc(100svh - 5.25rem)}}
+/* The featured section fills a screen of its own too, so jumping to it never lands half way into the next chart. */
+.featured{min-height:100svh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding-block:1.5rem}
 .intro h1{font-size:clamp(2.2rem,4.8vw,3.75rem);line-height:1.06;letter-spacing:-.03em;max-width:24ch;text-wrap:balance}
 .intro-foot{display:grid;gap:1.25rem 4rem;margin-top:clamp(1.75rem,4vw,3rem)}
 .intro-foot>p:first-child{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.5;max-width:40rem}
