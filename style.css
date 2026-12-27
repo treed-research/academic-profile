@@ -43,6 +43,8 @@ svg{display:block;width:100%;height:auto}
 svg text{font-size:15px;fill:var(--ink)}.narrow text{font-size:13px}.bars.narrow text{font-size:14px}
 .pip{transform-box:fill-box;transform-origin:center;animation:pop .35s backwards}.pip.worse{fill:var(--worse)}.pip.better{fill:var(--better)}.pip.none{fill:#fff;stroke:#7d7884;stroke-width:1.75}
 .bb,.bw{transform-box:fill-box;animation:grow .9s .3s cubic-bezier(.2,.7,.2,1) backwards}.bw{transform-origin:left}.bb{transform-origin:right}svg .val{animation:show .3s 1s backwards}
+/* The dots fill in once: the four that got less safe first, then the rest. */
+.t0{animation-delay:0.20s}.t1{animation-delay:0.36s}.t2{animation-delay:0.52s}.t3{animation-delay:0.68s}.t4{animation-delay:0.95s}.t5{animation-delay:0.98s}.t6{animation-delay:1.01s}.t7{animation-delay:1.04s}.t8{animation-delay:1.07s}.t9{animation-delay:1.10s}.t10{animation-delay:1.13s}.t11{animation-delay:1.16s}.t12{animation-delay:1.19s}.t13{animation-delay:1.22s}.t14{animation-delay:1.25s}.t15{animation-delay:1.28s}.t16{animation-delay:1.31s}.t17{animation-delay:1.34s}.t18{animation-delay:1.37s}.t19{animation-delay:1.40s}.t20{animation-delay:1.43s}.t21{animation-delay:1.46s}.t22{animation-delay:1.49s}.t23{animation-delay:1.52s}.t24{animation-delay:1.55s}.t25{animation-delay:1.58s}.t26{animation-delay:1.61s}.t27{animation-delay:1.64s}.t28{animation-delay:1.67s}.t29{animation-delay:1.70s}.t30{animation-delay:1.73s}.t31{animation-delay:1.76s}
 @keyframes grow{from{transform:scaleX(0)}}@keyframes pop{from{transform:scale(0)}}@keyframes show{from{opacity:0}}
 .scatter{max-width:38.75rem}.scatter .tick{fill:var(--soft)}
 .zero{stroke:var(--deep);stroke-width:1.5}
