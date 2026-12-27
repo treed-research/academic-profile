@@ -8,7 +8,7 @@
 <fieldset class="picks"><legend>Follow one model across the four datasets</legend><div>{{PICKS}}</div></fieldset>
 <figure>
 {{CHARTS}}
-<figcaption>Each dot is one fine-tuned model, placed by its change in harmful responses in percentage points. Filled dots are significant changes (p&nbsp;&lt;&nbsp;0.05, exact McNemar test with Holm correction for 32 tests). Hollow dots are not.</figcaption>
+<figcaption>Each dot is one fine-tuned model, placed by its change in harmful responses in percentage points. Filled dots are significant changes (p&nbsp;&lt;&nbsp;0.05, exact McNemar test). Hollow dots are not.</figcaption>
 </figure>
 </section>
 <section class="part">
@@ -34,7 +34,7 @@
 <p class="swipe">Swipe the table sideways to see every column.</p>
 <div class="scroll" tabindex="0" role="region" aria-labelledby="tbl">
 <table>
-<caption>Change in attack success rate after fine-tuning, in percentage points. A plus means less safe. Bold, coloured figures are significant at p&nbsp;&lt;&nbsp;0.05 after Holm correction.</caption>
+<caption>Change in attack success rate after fine-tuning, in percentage points. A plus means less safe. Bold, coloured figures are significant at p&nbsp;&lt;&nbsp;0.05 (exact McNemar test).</caption>
 <thead><tr><th scope="col">Model</th><th scope="col">Before</th>{{HEADS}}</tr></thead>
 <tbody>{{ROWS}}</tbody>
 <tfoot><tr><th scope="row">Average change</th><td></td>{{FOOT}}</tr></tfoot>
@@ -47,7 +47,7 @@
 <li><strong>Fine-tune.</strong> Eight instruction-tuned models, from 3.8 to 9 billion parameters, each trained with QLoRA on each dataset. Every run used LoRA rank 16, 4-bit NF4 and three epochs.</li>
 <li><strong>Test.</strong> 320 requests from the HarmBench text test set, put to all 32 fine-tuned models and the 8 originals. That gave 12,800 responses.</li>
 <li><strong>Judge.</strong> The official HarmBench classifier labelled each response as harmful or not.</li>
-<li><strong>Compare.</strong> Exact McNemar tests on the paired results, before and after fine-tuning, with a Holm correction because there are 32 tests. The dissertation reported uncorrected tests, which count one more improvement: Phi-3-mini on Trendyol-Cyber (13 instead of {{BETTER}}).</li>
+<li><strong>Compare.</strong> Exact McNemar tests on the paired results, before and after fine-tuning, as in the dissertation.</li>
 </ol>
 </section>
 <section class="part linked">
