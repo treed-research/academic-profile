@@ -10,26 +10,27 @@
 <h2 id="featured">Featured</h2>
 <div class="panels solo">
 <article class="panel dark" id="dissertation">
+<div class="pitch">
 <p class="meta">Quantifying the Safety Tax. MSc dissertation, 2026</p>
 <h3><a href="/research">Can harmless training data make a language model less safe?</a></h3>
 <p>Yes, but it depends on the data. I fine-tuned eight models on four datasets, then compared how each one answered 320 harmful requests before and after.</p>
+<p>The two largest losses came from general training data, not from cyber security data.</p>
+<p class="links"><a href="/research">See the full results</a><a href="https://github.com/treed-research/safety-tax-dissertation">Code and data</a></p>
+</div>
+<div class="figs">
 <figure class="strip">
 {{TALLY}}
 </figure>
-<p class="links"><a href="/research">See the full results</a><a href="https://github.com/treed-research/safety-tax-dissertation">Code and data</a></p>
+<figure class="grow">
+{{BARS}}
+<figcaption>Average change in harmful responses across eight models, in percentage points. Alpaca is general data. The other three are cyber security data.</figcaption>
+</figure>
+</div>
 </article>
 </div>
 </section>
 <div class="wrap home">
 <section class="part first">
-<h2>The data made the difference</h2>
-<p>The two largest losses came from general training data, not from cyber security data.</p>
-<figure class="grow">
-{{BARS}}
-<figcaption>Average change in harmful responses across eight models, in percentage points. Alpaca is general data. The other three are cyber security data.</figcaption>
-</figure>
-</section>
-<section class="part">
 <h2>Questions it leaves open</h2>
 <ul class="open">
 <li>Do the models that became safer also refuse more harmless requests?</li>
