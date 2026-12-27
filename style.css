@@ -115,6 +115,7 @@ a{transition:color .15s}
 .intro-foot{grid-template-columns:minmax(0,1fr) auto;align-items:end}
 .panels{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .panel .strip .wide{display:none}.panel .strip .narrow{display:block}
+.panels.solo{grid-template-columns:minmax(0,1fr)}.panels.solo .strip .wide{display:block}.panels.solo .strip .narrow{display:none}
 .top:has(+main .intro){display:flex}
 .home section.part{grid-template-columns:minmax(0,4fr) minmax(0,8fr);padding-block:clamp(3rem,6vw,5rem)}
 .home section.part>*{max-width:none}.home section.part>h2{max-width:12ch}.home section.part>p{max-width:40rem}
