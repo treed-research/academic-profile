@@ -126,13 +126,13 @@ def scatter(cls, W, r, fs):
 assert sorted(base, key=base.get)[:2] == ["phi-3-mini", "gemma-2-9b"]
 
 def tally():
-    """The 32 fine-tuned models as one line of dots (four short lines on phones)."""
+    """The 32 fine-tuned models as dots, in two lines (four on phones)."""
     kinds = ["worse"] * WORSE + ["none"] * NONE + ["better"] * BETTER
     def dots(cls, per, r):
         gap = 32; rows_ = -(-len(kinds) // per)
         c = "".join(f'<circle class="pip {k} t{i}" cx="{16 + i % per * gap}" cy="{16 + i // per * gap}" r="{r}"/>' for i, k in enumerate(kinds))
         return f'<svg class="{cls}" viewBox="0 0 {per * gap} {rows_ * gap}" aria-hidden="true">{c}</svg>'
-    return dots("wide", 32, 11) + dots("narrow", 8, 11) + (
+    return dots("wide", 16, 11) + dots("narrow", 8, 11) + (
         f'<dl><div class="w"><dt>significantly less safe</dt><dd>{WORSE}</dd></div>'
         f'<div><dt>no significant change</dt><dd>{NONE}</dd></div>'
         f'<div><dt>significantly safer</dt><dd>{BETTER}</dd></div></dl>')
@@ -140,12 +140,12 @@ def tally():
 vals = dict(SCATTER=scatter("wide", 620, 6.5, 15) + scatter("narrow", 350, 5, 13), PHIB=f"{base['phi-3-mini']:.1f}%", PHIA=f"{base['phi-3-mini']+top[0][0]:.1f}%", GEMB=f"{base['gemma-2-9b']:.1f}%", GEMA=f"{base['gemma-2-9b']+top[1][0]:.1f}%", LL2=sg(cells["llama2-7b", "alpaca"][0]), TALLY=tally(), CHARTS=charts, BARS=bars("wide", 640) + bars("narrow", 340), PICKS=picks, ROWS=rows, HEADS=heads, FOOT=foot,
             WORSE=WORSE, BETTER=BETTER, NONE=NONE, PHI=sg(top[0][0]), GEMMA=sg(top[1][0]), A=sg(avg["alpaca"]), T=sg(avg["trendyol"]))
 layout = (ROOT / "templates/layout.html").read_text()
-for name, path, title, desc in [
-    ("index", "", "Thomas Reed, AI security research", "MSc Computer Science (Cyber Security), University of Kent. Research on how training changes the safety of language models."),
-    ("research", "research", "Quantifying the Safety Tax, Thomas Reed", "Does harmless training data make a language model less safe? Results from 32 fine-tuned models."),
+for name, path, title, desc, img in [
+    ("index", "", "Thomas Reed, AI security research", "MSc Computer Science (Cyber Security), University of Kent. Research on how training changes the safety of language models.", "preview-home.png"),
+    ("research", "research", "Quantifying the Safety Tax, Thomas Reed", "Does harmless training data make a language model less safe? Results from 32 fine-tuned models.", "preview-safety-tax.png"),
 ]:
     page = layout.replace("{{MAIN}}", (ROOT / f"templates/{name}.html").read_text())
-    for k, v in dict(vals, PATH=path, TITLE=title, DESC=desc).items():
+    for k, v in dict(vals, PATH=path, TITLE=title, DESC=desc, IMG=img).items():
         page = page.replace("{{" + k + "}}", str(v))
     assert not re.search(r"\{\{[A-Z]+\}\}", page)
     (ROOT / f"public/{name}.html").write_text(page)

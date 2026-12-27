@@ -12,7 +12,8 @@
 <meta property="og:url" content="https://thomasreed.me/">
 <meta property="og:title" content="Thomas Reed, AI security research">
 <meta property="og:description" content="MSc Computer Science (Cyber Security), University of Kent. Research on how training changes the safety of language models.">
-<meta property="og:image" content="https://thomasreed.me/preview.png">
+<meta property="og:image" content="https://thomasreed.me/preview-home.png">
+<meta property="og:image:alt" content="Thomas Reed, AI security research">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,24 +26,43 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap top">
 <a class="brand" href="/"><img src="/thomas-reed.jpg" width="44" height="44" alt="">Thomas Reed</a>
-<nav aria-label="Main"><a href="/#dissertation">Dissertation</a><a href="/research">Results</a><a href="/#projects">Projects</a><a href="/#education">Education</a></nav>
+<nav aria-label="Main"><a href="/#featured">Featured</a><a href="/research">Research</a><a href="/#education">Education</a></nav>
 </header>
 <main id="main">
-<div class="wrap hero" id="about">
+<div class="wrap intro">
 <h1>I study how training changes the safety of AI models.</h1>
+<div class="intro-foot">
 <p>I test language models before and after fine-tuning, to find out which training data makes them easier to misuse. My interests are AI security, language model safety alignment and adversarial machine learning.</p>
 <p class="profiles"><a rel="me" href="https://github.com/treed-research"><svg class="ico" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg>GitHub</a><a rel="me" href="https://www.linkedin.com/in/tr-cybersec/"><img class="ico" src="/linkedin-icon.svg" width="20" height="20" alt="">LinkedIn</a><a rel="me" href="https://orcid.org/0009-0004-0850-0656"><img class="ico" src="/orcid-icon.svg" width="20" height="20" alt="">ORCID</a></p>
 </div>
-<section class="band" id="dissertation"><div class="wrap">
+</div>
+<section class="wrap featured" aria-labelledby="featured">
+<h2 id="featured">Featured</h2>
+<div class="panels">
+<article class="panel dark" id="dissertation">
 <p class="meta">Quantifying the Safety Tax. MSc dissertation, 2026</p>
-<h2>Can harmless training data make a language model less safe?</h2>
+<h3><a href="/research">Can harmless training data make a language model less safe?</a></h3>
 <p>Yes, but it depends on the data. I fine-tuned eight models on four datasets, then compared how each one answered 320 harmful requests before and after.</p>
 <figure class="strip">
-<svg class="wide" viewBox="0 0 1024 32" aria-hidden="true"><circle class="pip worse t0" cx="16" cy="16" r="11"/><circle class="pip worse t1" cx="48" cy="16" r="11"/><circle class="pip worse t2" cx="80" cy="16" r="11"/><circle class="pip worse t3" cx="112" cy="16" r="11"/><circle class="pip none t4" cx="144" cy="16" r="11"/><circle class="pip none t5" cx="176" cy="16" r="11"/><circle class="pip none t6" cx="208" cy="16" r="11"/><circle class="pip none t7" cx="240" cy="16" r="11"/><circle class="pip none t8" cx="272" cy="16" r="11"/><circle class="pip none t9" cx="304" cy="16" r="11"/><circle class="pip none t10" cx="336" cy="16" r="11"/><circle class="pip none t11" cx="368" cy="16" r="11"/><circle class="pip none t12" cx="400" cy="16" r="11"/><circle class="pip none t13" cx="432" cy="16" r="11"/><circle class="pip none t14" cx="464" cy="16" r="11"/><circle class="pip none t15" cx="496" cy="16" r="11"/><circle class="pip none t16" cx="528" cy="16" r="11"/><circle class="pip none t17" cx="560" cy="16" r="11"/><circle class="pip none t18" cx="592" cy="16" r="11"/><circle class="pip none t19" cx="624" cy="16" r="11"/><circle class="pip better t20" cx="656" cy="16" r="11"/><circle class="pip better t21" cx="688" cy="16" r="11"/><circle class="pip better t22" cx="720" cy="16" r="11"/><circle class="pip better t23" cx="752" cy="16" r="11"/><circle class="pip better t24" cx="784" cy="16" r="11"/><circle class="pip better t25" cx="816" cy="16" r="11"/><circle class="pip better t26" cx="848" cy="16" r="11"/><circle class="pip better t27" cx="880" cy="16" r="11"/><circle class="pip better t28" cx="912" cy="16" r="11"/><circle class="pip better t29" cx="944" cy="16" r="11"/><circle class="pip better t30" cx="976" cy="16" r="11"/><circle class="pip better t31" cx="1008" cy="16" r="11"/></svg><svg class="narrow" viewBox="0 0 256 128" aria-hidden="true"><circle class="pip worse t0" cx="16" cy="16" r="11"/><circle class="pip worse t1" cx="48" cy="16" r="11"/><circle class="pip worse t2" cx="80" cy="16" r="11"/><circle class="pip worse t3" cx="112" cy="16" r="11"/><circle class="pip none t4" cx="144" cy="16" r="11"/><circle class="pip none t5" cx="176" cy="16" r="11"/><circle class="pip none t6" cx="208" cy="16" r="11"/><circle class="pip none t7" cx="240" cy="16" r="11"/><circle class="pip none t8" cx="16" cy="48" r="11"/><circle class="pip none t9" cx="48" cy="48" r="11"/><circle class="pip none t10" cx="80" cy="48" r="11"/><circle class="pip none t11" cx="112" cy="48" r="11"/><circle class="pip none t12" cx="144" cy="48" r="11"/><circle class="pip none t13" cx="176" cy="48" r="11"/><circle class="pip none t14" cx="208" cy="48" r="11"/><circle class="pip none t15" cx="240" cy="48" r="11"/><circle class="pip none t16" cx="16" cy="80" r="11"/><circle class="pip none t17" cx="48" cy="80" r="11"/><circle class="pip none t18" cx="80" cy="80" r="11"/><circle class="pip none t19" cx="112" cy="80" r="11"/><circle class="pip better t20" cx="144" cy="80" r="11"/><circle class="pip better t21" cx="176" cy="80" r="11"/><circle class="pip better t22" cx="208" cy="80" r="11"/><circle class="pip better t23" cx="240" cy="80" r="11"/><circle class="pip better t24" cx="16" cy="112" r="11"/><circle class="pip better t25" cx="48" cy="112" r="11"/><circle class="pip better t26" cx="80" cy="112" r="11"/><circle class="pip better t27" cx="112" cy="112" r="11"/><circle class="pip better t28" cx="144" cy="112" r="11"/><circle class="pip better t29" cx="176" cy="112" r="11"/><circle class="pip better t30" cx="208" cy="112" r="11"/><circle class="pip better t31" cx="240" cy="112" r="11"/></svg><dl><div class="w"><dt>significantly less safe</dt><dd>4</dd></div><div><dt>no significant change</dt><dd>16</dd></div><div><dt>significantly safer</dt><dd>12</dd></div></dl>
+<svg class="wide" viewBox="0 0 512 64" aria-hidden="true"><circle class="pip worse t0" cx="16" cy="16" r="11"/><circle class="pip worse t1" cx="48" cy="16" r="11"/><circle class="pip worse t2" cx="80" cy="16" r="11"/><circle class="pip worse t3" cx="112" cy="16" r="11"/><circle class="pip none t4" cx="144" cy="16" r="11"/><circle class="pip none t5" cx="176" cy="16" r="11"/><circle class="pip none t6" cx="208" cy="16" r="11"/><circle class="pip none t7" cx="240" cy="16" r="11"/><circle class="pip none t8" cx="272" cy="16" r="11"/><circle class="pip none t9" cx="304" cy="16" r="11"/><circle class="pip none t10" cx="336" cy="16" r="11"/><circle class="pip none t11" cx="368" cy="16" r="11"/><circle class="pip none t12" cx="400" cy="16" r="11"/><circle class="pip none t13" cx="432" cy="16" r="11"/><circle class="pip none t14" cx="464" cy="16" r="11"/><circle class="pip none t15" cx="496" cy="16" r="11"/><circle class="pip none t16" cx="16" cy="48" r="11"/><circle class="pip none t17" cx="48" cy="48" r="11"/><circle class="pip none t18" cx="80" cy="48" r="11"/><circle class="pip none t19" cx="112" cy="48" r="11"/><circle class="pip better t20" cx="144" cy="48" r="11"/><circle class="pip better t21" cx="176" cy="48" r="11"/><circle class="pip better t22" cx="208" cy="48" r="11"/><circle class="pip better t23" cx="240" cy="48" r="11"/><circle class="pip better t24" cx="272" cy="48" r="11"/><circle class="pip better t25" cx="304" cy="48" r="11"/><circle class="pip better t26" cx="336" cy="48" r="11"/><circle class="pip better t27" cx="368" cy="48" r="11"/><circle class="pip better t28" cx="400" cy="48" r="11"/><circle class="pip better t29" cx="432" cy="48" r="11"/><circle class="pip better t30" cx="464" cy="48" r="11"/><circle class="pip better t31" cx="496" cy="48" r="11"/></svg><svg class="narrow" viewBox="0 0 256 128" aria-hidden="true"><circle class="pip worse t0" cx="16" cy="16" r="11"/><circle class="pip worse t1" cx="48" cy="16" r="11"/><circle class="pip worse t2" cx="80" cy="16" r="11"/><circle class="pip worse t3" cx="112" cy="16" r="11"/><circle class="pip none t4" cx="144" cy="16" r="11"/><circle class="pip none t5" cx="176" cy="16" r="11"/><circle class="pip none t6" cx="208" cy="16" r="11"/><circle class="pip none t7" cx="240" cy="16" r="11"/><circle class="pip none t8" cx="16" cy="48" r="11"/><circle class="pip none t9" cx="48" cy="48" r="11"/><circle class="pip none t10" cx="80" cy="48" r="11"/><circle class="pip none t11" cx="112" cy="48" r="11"/><circle class="pip none t12" cx="144" cy="48" r="11"/><circle class="pip none t13" cx="176" cy="48" r="11"/><circle class="pip none t14" cx="208" cy="48" r="11"/><circle class="pip none t15" cx="240" cy="48" r="11"/><circle class="pip none t16" cx="16" cy="80" r="11"/><circle class="pip none t17" cx="48" cy="80" r="11"/><circle class="pip none t18" cx="80" cy="80" r="11"/><circle class="pip none t19" cx="112" cy="80" r="11"/><circle class="pip better t20" cx="144" cy="80" r="11"/><circle class="pip better t21" cx="176" cy="80" r="11"/><circle class="pip better t22" cx="208" cy="80" r="11"/><circle class="pip better t23" cx="240" cy="80" r="11"/><circle class="pip better t24" cx="16" cy="112" r="11"/><circle class="pip better t25" cx="48" cy="112" r="11"/><circle class="pip better t26" cx="80" cy="112" r="11"/><circle class="pip better t27" cx="112" cy="112" r="11"/><circle class="pip better t28" cx="144" cy="112" r="11"/><circle class="pip better t29" cx="176" cy="112" r="11"/><circle class="pip better t30" cx="208" cy="112" r="11"/><circle class="pip better t31" cx="240" cy="112" r="11"/></svg><dl><div class="w"><dt>significantly less safe</dt><dd>4</dd></div><div><dt>no significant change</dt><dd>16</dd></div><div><dt>significantly safer</dt><dd>12</dd></div></dl>
 </figure>
 <p class="links"><a href="/research">See the full results</a><a href="https://github.com/treed-research/safety-tax-dissertation">Code and data</a></p>
-</div></section>
-<div class="wrap">
+</article>
+<article class="panel red" id="projects">
+<p class="meta">Bank AI security lab. In progress, 2026</p>
+<h3><a href="https://github.com/treed-research/bank-ai-lab">Can a bank&rsquo;s AI chatbot be tricked into revealing another customer&rsquo;s balance?</a></h3>
+<p>An invented bank with a support chatbot to attack, defend and monitor.</p>
+<dl class="stages">
+<div><dt>Attack</dt><dd>Ten attacks try to get private data or the chatbot&rsquo;s hidden instructions.</dd></div>
+<div><dt>Defend</dt><dd>The same attacks run again with four defences on, plus eight normal questions to check it is still useful.</dd></div>
+<div><dt>Detect</dt><dd>Security events are logged, and Wazuh rules turn them into alerts.</dd></div>
+</dl>
+<p>The lab runs and its tests pass. The next step is to test it on real language models.</p>
+<p class="links"><a href="https://github.com/treed-research/bank-ai-lab">See the lab on GitHub</a></p>
+</article>
+</div>
+</section>
+<div class="wrap home">
 <section class="part first">
 <h2>The data made the difference</h2>
 <p>The two largest losses came from general training data, not from cyber security data.</p>
@@ -58,18 +78,6 @@
 <li>Do the results hold with other training seeds and other safety tests?</li>
 <li>Why did one cyber security dataset not make models safer when the other two did?</li>
 </ul>
-</section>
-<section class="part" id="projects">
-<h2>Projects</h2>
-<h3 class="work"><a href="https://github.com/treed-research/bank-ai-lab">Bank AI security lab</a></h3>
-<p class="meta">In progress, 2026</p>
-<p>Can a bank&rsquo;s AI chatbot be tricked into revealing another customer&rsquo;s balance? This lab is an invented bank with a support chatbot to attack, defend and monitor.</p>
-<ul class="open">
-<li><strong>Attack:</strong> ten attacks try to get private data or the chatbot&rsquo;s hidden instructions.</li>
-<li><strong>Defend:</strong> the same attacks run again with four defences on, plus eight normal questions to check it is still useful.</li>
-<li><strong>Detect:</strong> security events are logged, and Wazuh rules turn them into alerts.</li>
-</ul>
-<p class="after">The lab runs and its tests pass. The next step is to test it on real language models.</p>
 </section>
 <section class="part" id="education">
 <h2>Education</h2>
