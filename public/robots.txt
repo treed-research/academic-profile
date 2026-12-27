@@ -1,4 +1,17 @@
+# Search engines and AI search tools may read this site.
 User-agent: *
 Allow: /
+
+# Crawlers that collect text to train AI models may not.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: cohere-training-data-crawler
+Disallow: /
 
 Sitemap: https://thomasreed.me/sitemap.xml
