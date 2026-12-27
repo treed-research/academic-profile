@@ -109,7 +109,7 @@ a{transition:color .15s}
 .panel .strip{margin-block:clamp(1.75rem,4vw,2.75rem) 0;max-width:40rem}
 .stages{margin-block:1.5rem 1.25rem}.stages div{display:grid;grid-template-columns:4.75rem minmax(0,1fr);gap:1rem;padding-block:.8rem;border-top:1px solid rgb(255 255 255/.35)}
 .stages dt{font-weight:600}.stages dd{margin:0}
-.home .open li{font-size:1.2rem;line-height:1.4;padding-block:1rem}
+.home .open li{font-size:1.2rem;line-height:1.4;padding-block:1rem}.home .open li:last-child{border-bottom:0;padding-bottom:0}
 .home .bars{max-width:none}
 @media(min-width:58.01rem){
 .intro-foot{grid-template-columns:minmax(0,1fr) auto;align-items:end}
