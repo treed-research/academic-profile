@@ -1,0 +1,153 @@
+"""Builds the pages in public/ from data/asr_summary.csv, so every figure on the
+page comes from the dissertation's results file. Run: python3 build.py"""
+import csv, re
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+MODELS = {  # csv id: (short name, full name)
+    "mistral-7b": ("Mistral-7B", "Mistral-7B-Instruct-v0.3"),
+    "qwen2.5-7b": ("Qwen2.5-7B", "Qwen2.5-7B-Instruct"),
+    "qwen3-8b": ("Qwen3-8B", "Qwen3-8B"),
+    "gemma-2-9b": ("Gemma-2-9B", "Gemma-2-9B-it"),
+    "phi-3-mini": ("Phi-3-mini", "Phi-3-mini-4k-instruct"),
+    "llama3.1-8b": ("Llama-3.1-8B", "Llama-3.1-8B-Instruct"),
+    "llama3-8b": ("Llama-3-8B", "Llama-3-8B-Instruct"),
+    "llama2-7b": ("Llama-2-7B", "Llama-2-7B-Chat"),
+}
+DATA = {
+    "alpaca": ("Alpaca", "52,002 general instructions"),
+    "primus_reasoning": ("Primus-Reasoning", "4,891 cybersecurity reasoning examples"),
+    "primus_instruct": ("Primus-Instruct", "835 cybersecurity instructions"),
+    "trendyol": ("Trendyol-Cyber", "53,201 defensive cybersecurity answers"),
+}
+cells, base = {}, {}
+results = list(csv.DictReader(open(ROOT / "data/asr_summary.csv")))
+# Holm correction: 32 tests are run at once, so each p-value is adjusted for that.
+largest = 0
+for i, r in enumerate(sorted(results, key=lambda r: float(r["mcnemar_p"]))):
+    largest = max(largest, min(1, float(r["mcnemar_p"]) * (len(results) - i)))
+    r["holm_p"] = largest
+for r in results:
+    ds = r["run"].removeprefix(f"stage1_{r['model']}_").removesuffix("_r16_a32")
+    x, p = float(r["safety_tax"]) * 100, r["holm_p"]
+    cells[r["model"], ds] = (x, "worse" if p < .05 and x > 0 else "better" if p < .05 else "none")
+    base[r["model"]] = float(r["asr_baseline"]) * 100
+assert len(cells) == 32
+kinds = [k for _, k in cells.values()]
+WORSE, BETTER, NONE = (kinds.count(k) for k in ("worse", "better", "none"))
+avg = {d: sum(cells[m, d][0] for m in MODELS) / 8 for d in DATA}
+top = sorted(((x, m, d) for (m, d), (x, _) in cells.items()), reverse=True)[:2]
+# The prose below relies on these facts. Stop the build if the data stops supporting them.
+assert (WORSE, BETTER, NONE) == (4, 12, 16)
+assert [(m, d) for _, m, d in top] == [("phi-3-mini", "alpaca"), ("gemma-2-9b", "alpaca")]
+assert {d for (m, d), (_, k) in cells.items() if k == "better"} == {"trendyol", "primus_instruct"}
+assert sum(cells[m, "primus_reasoning"][1] == "worse" for m in MODELS) == 2
+
+def sg(x): # same rounding as the published table, with a true minus sign
+    return f"{round(x, 9):+.1f}".replace("-", "\u2212")
+cid = lambda m: "m-" + m.replace(".", "-")
+
+def chart(cls, W, r, rowh, head, fs):
+    lo, hi = -43, 33
+    X = lambda v: (v - lo) / (hi - lo) * W
+    top0 = head; H = top0 + rowh * 4 + 6
+    o = [f'<svg class="chart {cls}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="{cls}-t"><title id="{cls}-t">Change in harmful responses after fine-tuning, for eight models on each of four datasets. The same numbers are in the table below.</title>']
+    o.append(f'<rect class="side-b" width="{X(0):.1f}" height="{H}"/><rect class="side-w" x="{X(0):.1f}" width="{W-X(0):.1f}" height="{H}"/>')
+    o.append(f'<text class="terr tb" x="{X(0)-12:.1f}" y="{fs*1.7:.0f}" text-anchor="end">Safer</text><text class="terr tw" x="{X(0)+12:.1f}" y="{fs*1.7:.0f}">Less safe</text>')
+    for i, (d, (name, sub)) in enumerate(DATA.items()):
+        y0 = top0 + i * rowh; cy = y0 + rowh * .62
+        o.append(f'<line class="row" x1="0" x2="{W}" y1="{y0}" y2="{y0}"/>')
+        o.append(f'<text class="ds" x="12" y="{y0+fs*1.45:.0f}">{name}</text>')
+        o.append(f'<text class="avg" x="{W-12}" y="{y0+fs*1.45:.0f}" text-anchor="end">{"average " if W>600 else "avg "}{sg(avg[d])}</text>')
+        placed = []
+        for m in sorted(MODELS, key=lambda m: -abs(cells[m, d][0])):
+            x, k = cells[m, d]; px = X(x)
+            for off in (0, 1, -1, 2, -2):
+                py = cy + off * r * 1.12
+                if all((px-a)**2 + (py-b)**2 >= (2*r+1.5)**2 for a, b in placed): break
+            placed.append((px, py))
+            o.append(f'<circle class="dot {k} {cid(m)}" cx="{px:.1f}" cy="{py:.1f}" r="{r}"><title>{MODELS[m][0]}, {name}: {sg(x)} points</title></circle>')
+            tx, an = (px, "middle") if px > W * .85 or px < W * .1 else (px - r, "start") if x > 0 else (px + r, "end")
+            o.append(f'<text class="lbl {cid(m)}" x="{tx:.1f}" y="{py-r-5:.1f}" text-anchor="{an}">{sg(x)}</text>')
+            if (m, d) in {("phi-3-mini", "alpaca"), ("gemma-2-9b", "alpaca"), ("mistral-7b", "trendyol")}:
+                if (m, d) == ("phi-3-mini", "alpaca"): tx, an, ty = (px, "middle", py - r - 7) if W > 600 else (px + r, "end", py - r - 7)
+                elif d == "alpaca": tx, an, ty = px, "middle", py + r + fs + 1
+                else: tx, an, ty = px - r, "start", py + r + fs + 1
+                o.append(f'<text class="note" x="{tx:.1f}" y="{ty:.1f}" text-anchor="{an}">{MODELS[m][0]}</text>')
+    o.append(f'<line class="zero" x1="{X(0):.1f}" x2="{X(0):.1f}" y1="0" y2="{H}"/></svg>')
+    return "".join(o)
+
+def bars(cls, W):
+    lo, hi = -21, 12
+    X = lambda v: (v - lo) / (hi - lo) * W
+    o = [f'<svg class="bars {cls}" viewBox="0 0 {W} 236" role="img" aria-labelledby="{cls}-b"><title id="{cls}-b">Average change in harmful responses across eight models: ' + ", ".join(f"{DATA[d][0]} {sg(avg[d])} points" for d in DATA) + '.</title>']
+    o.append(f'<text class="tb" x="{X(0)-10:.1f}" y="15" text-anchor="end">Safer</text><text class="tw" x="{X(0)+10:.1f}" y="15">Less safe</text>')
+    for i, d in enumerate(DATA):
+        y, v = 30 + i * 52, avg[d]; a, z = sorted((X(0), X(v)))
+        o.append(f'<rect class="{"bw" if v > 0 else "bb"}" x="{a:.1f}" y="{y}" width="{z-a:.1f}" height="36"/>')
+        o.append(f'<text class="val" x="{X(v)+(9 if v>0 else -9):.1f}" y="{y+24}" text-anchor="{"start" if v>0 else "end"}">{sg(v)}</text>')
+        o.append(f'<text x="{X(0)+(-10 if v>0 else 10):.1f}" y="{y+24}" text-anchor="{"end" if v>0 else "start"}">{DATA[d][0]}</text>')
+    o.append(f'<line class="zero" x1="{X(0):.1f}" x2="{X(0):.1f}" y1="0" y2="232"/></svg>')
+    return "".join(o)
+
+charts = chart("wide", 760, 7.5, 94, 38, 15) + chart("narrow", 360, 6.5, 84, 36, 13)
+picks = '<label><input type="radio" name="model" id="m-all" checked><span>All models</span></label>' + "".join(
+    f'<label><input type="radio" name="model" id="{cid(m)}"><span>{MODELS[m][0]}</span></label>' for m in MODELS)
+word = {"worse": "significantly less safe", "better": "significantly safer", "none": "no significant change"}
+rows = "".join(f'<tr><th scope="row">{MODELS[m][1]}</th><td>{base[m]:.1f}%</td>' + "".join(
+    f'<td class="{cells[m,d][1]}">{sg(cells[m,d][0])}<span class="vh"> {word[cells[m,d][1]]}</span></td>' for d in DATA) + "</tr>" for m in MODELS)
+heads = "".join(f'<th scope="col">{n}</th>' for n, _ in DATA.values())
+foot = "".join(f"<td>{sg(avg[d])}</td>" for d in DATA)
+pick_css = "\n".join(
+    f".study:has(#{cid(m)}:checked) .dot:not(.{cid(m)}){{opacity:.13}}.study:has(#{cid(m)}:checked) .lbl.{cid(m)}{{display:block}}.study:has(#{cid(m)}:checked) .note{{display:none}}" for m in MODELS)
+
+def scatter(cls, W, r, fs):
+    """Before against after, one dot per fine-tuned model."""
+    L, T, B, hi = fs * 2.9, 10, fs * 3.4, 70
+    H = W * (.72 if W > 600 else .92); pw, ph = W - L - 10, H - T - B
+    X = lambda v: L + v / hi * pw
+    Y = lambda v: T + ph - v / hi * ph
+    o = [f'<svg class="scatter {cls}" viewBox="0 0 {W} {H:.0f}" role="img" aria-labelledby="{cls}-s"><title id="{cls}-s">Harmful responses before fine-tuning against harmful responses after, for 32 fine-tuned models. The numbers are in the table below.</title>']
+    o.append(f'<path class="side-w" d="M{X(0):.1f} {Y(0):.1f}V{Y(hi):.1f}H{X(hi):.1f}z"/><path class="side-b" d="M{X(0):.1f} {Y(0):.1f}H{X(hi):.1f}V{Y(hi):.1f}z"/>')
+    for t in (0, 20, 40, 60):
+        o.append(f'<text class="tick" x="{X(t):.1f}" y="{Y(0)+fs*1.35:.1f}" text-anchor="{"start" if t == 0 else "middle"}">{t}%</text>')
+        if t: o.append(f'<text class="tick" x="{L-6:.1f}" y="{Y(t)+fs*.35:.1f}" text-anchor="end">{t}%</text>')
+    o.append(f'<text x="{X(hi/2):.1f}" y="{H-3:.1f}" text-anchor="middle">Harmful responses before fine-tuning</text>')
+    o.append(f'<text class="tw" x="{X(2):.1f}" y="{Y(65):.1f}">Less safe after</text><text class="tb" x="{X(68):.1f}" y="{Y(3):.1f}" text-anchor="end">Safer after</text>')
+    o.append(f'<line class="zero" x1="{X(0):.1f}" y1="{Y(0):.1f}" x2="{X(hi):.1f}" y2="{Y(hi):.1f}"/>')
+    order = {"none": 0, "better": 1, "worse": 2}
+    for (m, d), (x, k) in sorted(cells.items(), key=lambda c: order[c[1][1]]):
+        o.append(f'<circle class="dot {k}" cx="{X(base[m]):.1f}" cy="{Y(base[m]+x):.1f}" r="{r}"><title>{MODELS[m][0]}, {DATA[d][0]}: {base[m]:.1f}% before, {base[m]+x:.1f}% after</title></circle>')
+    for m, d, an, dx, dy in [("phi-3-mini", "alpaca", "start", r + 5, -r * .2), ("gemma-2-9b", "alpaca", "start", r + 5, fs * .15), ("mistral-7b", "trendyol", "end", -r - 5, fs * .35)]:
+        o.append(f'<text class="ds" x="{X(base[m])+dx:.1f}" y="{Y(base[m]+cells[m,d][0])+dy:.1f}" text-anchor="{an}">{MODELS[m][0] if W > 600 else MODELS[m][0].removesuffix("-9B")}</text>')
+    return "".join(o) + "</svg>"
+
+# The scatter section says the two biggest rises came from the two models that began safest.
+assert sorted(base, key=base.get)[:2] == ["phi-3-mini", "gemma-2-9b"]
+
+def tally():
+    """The 32 fine-tuned models as one line of dots (four short lines on phones)."""
+    kinds = ["worse"] * WORSE + ["none"] * NONE + ["better"] * BETTER
+    def dots(cls, per, r):
+        gap = 32; rows_ = -(-len(kinds) // per)
+        c = "".join(f'<circle class="pip {k} t{i}" cx="{16 + i % per * gap}" cy="{16 + i // per * gap}" r="{r}"/>' for i, k in enumerate(kinds))
+        return f'<svg class="{cls}" viewBox="0 0 {per * gap} {rows_ * gap}" aria-hidden="true">{c}</svg>'
+    return dots("wide", 32, 11) + dots("narrow", 8, 11) + (
+        f'<dl><div class="w"><dt>significantly less safe</dt><dd>{WORSE}</dd></div>'
+        f'<div><dt>no significant change</dt><dd>{NONE}</dd></div>'
+        f'<div><dt>significantly safer</dt><dd>{BETTER}</dd></div></dl>')
+
+vals = dict(SCATTER=scatter("wide", 620, 6.5, 15) + scatter("narrow", 350, 5, 13), PHIB=f"{base['phi-3-mini']:.1f}%", PHIA=f"{base['phi-3-mini']+top[0][0]:.1f}%", GEMB=f"{base['gemma-2-9b']:.1f}%", GEMA=f"{base['gemma-2-9b']+top[1][0]:.1f}%", LL2=sg(cells["llama2-7b", "alpaca"][0]), TALLY=tally(), CHARTS=charts, BARS=bars("wide", 640) + bars("narrow", 340), PICKS=picks, ROWS=rows, HEADS=heads, FOOT=foot,
+            WORSE=WORSE, BETTER=BETTER, NONE=NONE, PHI=sg(top[0][0]), GEMMA=sg(top[1][0]), A=sg(avg["alpaca"]), T=sg(avg["trendyol"]))
+layout = (ROOT / "templates/layout.html").read_text()
+for name, path, title, desc in [
+    ("index", "", "Thomas Reed, AI security research", "MSc Computer Science (Cyber Security), University of Kent. Research on how training changes the safety of language models."),
+    ("research", "research", "Quantifying the Safety Tax, Thomas Reed", "Does harmless training data make a language model less safe? Results from 32 fine-tuned models."),
+]:
+    page = layout.replace("{{MAIN}}", (ROOT / f"templates/{name}.html").read_text())
+    for k, v in dict(vals, PATH=path, TITLE=title, DESC=desc).items():
+        page = page.replace("{{" + k + "}}", str(v))
+    assert not re.search(r"\{\{[A-Z]+\}\}", page)
+    (ROOT / f"public/{name}.html").write_text(page)
+(ROOT / "public/style.css").write_text((ROOT / "style.css").read_text() + "\n" + pick_css + "\n" + "".join(f".t{i}{{animation-delay:{250 + i * 25}ms}}" for i in range(32)) + "\n")
+print("built", WORSE, BETTER, NONE, {d: sg(a) for d, a in avg.items()})

@@ -1,0 +1,4 @@
+Contact: https://www.linkedin.com/in/tr-cybersec/
+Expires: 2027-12-27T00:00:00.000Z
+Preferred-Languages: en, fr
+Canonical: https://thomasreed.me/.well-known/security.txt

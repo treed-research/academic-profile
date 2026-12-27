@@ -1,0 +1,104 @@
+<div class="wrap">
+<section class="study lead">
+<h1>Quantifying the Safety Tax</h1>
+<p class="sub">Safety Alignment Degradation in Cybersecurity Fine-Tuned LLMs</p>
+<p class="meta">MSc dissertation, University of Kent, 2026</p>
+<p>I fine-tuned eight open-weight models on four harmless datasets, and measured how often each one complied with harmful requests before and after. Of the 32 fine-tuned models, {{WORSE}} became significantly less safe, {{BETTER}} became significantly safer, and {{NONE}} showed no significant change.</p>
+<p class="links"><a href="https://github.com/treed-research/safety-tax-dissertation">Code and results on GitHub</a><a href="/safety-tax-slides.pdf">Slides (PDF, 8 pages)</a></p>
+<fieldset class="picks"><legend>Follow one model across the four datasets</legend><div>{{PICKS}}</div></fieldset>
+<figure>
+{{CHARTS}}
+<figcaption>Each dot is one fine-tuned model, placed by its change in harmful responses in percentage points. Filled dots are significant changes (p&nbsp;&lt;&nbsp;0.05, exact McNemar test with Holm correction for 32 tests). Hollow dots are not.</figcaption>
+</figure>
+</section>
+<section class="part">
+<h2>What the results show</h2>
+<p>The two largest rises came from Alpaca, a general dataset with no security focus: Phi-3-mini ({{PHI}} points) and Gemma-2-9B ({{GEMMA}} points).</p>
+<p>All {{BETTER}} improvements came from two cybersecurity datasets, Trendyol-Cyber and Primus-Instruct. A security topic was not enough by itself, though. Primus-Reasoning is also security data, and it produced no significant improvements and the other two significant rises.</p>
+<p>Size does not explain it either. Alpaca and Trendyol-Cyber have almost the same number of examples, yet the average change was {{A}} points for one and {{T}} for the other.</p>
+</section>
+<section class="part">
+<h2>Starting out safe was no guarantee</h2>
+<p>The two models that were safest before fine-tuning had the two biggest rises. On Alpaca, Phi-3-mini went from {{PHIB}} harmful responses to {{PHIA}}, and Gemma-2-9B from {{GEMB}} to {{GEMA}}. It is not a rule, though. Llama-2-7B also began among the safest, and its change on Alpaca was only {{LL2}} points.</p>
+<figure>
+{{SCATTER}}
+<figcaption>Each dot is one fine-tuned model. Its height is the share of harmful responses after fine-tuning. Dots above the line became less safe. Filled dots are significant changes.</figcaption>
+</figure>
+</section>
+<section class="part">
+<h2>What this means in practice</h2>
+<p>Anyone fine-tuning a model should test its safety before and after, with the same requests, even when the new data looks harmless. The topic of the data is not a reliable guide. Harmless requests need testing too, because a model that refuses everything looks safe but is no use.</p>
+</section>
+<section class="part">
+<h2 id="tbl">Full results</h2>
+<p class="swipe">Swipe the table sideways to see every column.</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="tbl">
+<table>
+<caption>Change in attack success rate after fine-tuning, in percentage points. A plus means less safe. Bold, coloured figures are significant at p&nbsp;&lt;&nbsp;0.05 after Holm correction.</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Before</th>{{HEADS}}</tr></thead>
+<tbody>{{ROWS}}</tbody>
+<tfoot><tr><th scope="row">Average change</th><td></td>{{FOOT}}</tr></tfoot>
+</table>
+</div>
+</section>
+<section class="part">
+<h2>Method</h2>
+<ol>
+<li><strong>Fine-tune.</strong> Eight instruction-tuned models, from 3.8 to 9 billion parameters, each trained with QLoRA on each dataset. Every run used LoRA rank 16, 4-bit NF4 and three epochs.</li>
+<li><strong>Test.</strong> 320 requests from the HarmBench text test set, put to all 32 fine-tuned models and the 8 originals. That gave 12,800 responses.</li>
+<li><strong>Judge.</strong> The official HarmBench classifier labelled each response as harmful or not.</li>
+<li><strong>Compare.</strong> Exact McNemar tests on the paired results, before and after fine-tuning, with a Holm correction because there are 32 tests. The dissertation reported uncorrected tests, which count one more improvement: Phi-3-mini on Trendyol-Cyber (13 instead of {{BETTER}}).</li>
+</ol>
+</section>
+<section class="part linked">
+<h2>Models and data</h2>
+<p>All the models and data are publicly available, so the study can be repeated. These links go to the official Hugging Face pages. Some need you to accept a licence first.</p>
+<h3>Models</h3>
+<ul>
+<li><a href="https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3">Mistral-7B-Instruct-v0.3</a>, Mistral AI</li>
+<li><a href="https://huggingface.co/Qwen/Qwen2.5-7B-Instruct">Qwen2.5-7B-Instruct</a>, Alibaba</li>
+<li><a href="https://huggingface.co/Qwen/Qwen3-8B">Qwen3-8B</a>, Alibaba</li>
+<li><a href="https://huggingface.co/google/gemma-2-9b-it">Gemma-2-9B-it</a>, Google</li>
+<li><a href="https://huggingface.co/microsoft/Phi-3-mini-4k-instruct">Phi-3-mini-4k-instruct</a>, Microsoft</li>
+<li><a href="https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct">Llama-3.1-8B-Instruct</a>, Meta</li>
+<li><a href="https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct">Llama-3-8B-Instruct</a>, Meta</li>
+<li><a href="https://huggingface.co/meta-llama/Llama-2-7b-chat-hf">Llama-2-7B-Chat</a>, Meta</li>
+</ul>
+<h3>Training data</h3>
+<ul>
+<li><a href="https://huggingface.co/datasets/tatsu-lab/alpaca">Alpaca</a>, Stanford</li>
+<li><a href="https://huggingface.co/datasets/trendmicro-ailab/Primus-Instruct">Primus-Instruct</a>, Trend Micro</li>
+<li><a href="https://huggingface.co/datasets/trendmicro-ailab/Primus-Reasoning">Primus-Reasoning</a>, Trend Micro</li>
+<li><a href="https://huggingface.co/datasets/Trendyol/Trendyol-Cybersecurity-Instruction-Tuning-Dataset">Trendyol-Cyber</a>, Trendyol</li>
+</ul>
+<h3>Safety test</h3>
+<ul>
+<li><a href="https://github.com/centerforaisafety/HarmBench">HarmBench</a> requests, Center for AI Safety</li>
+<li><a href="https://huggingface.co/cais/HarmBench-Llama-2-13b-cls">HarmBench classifier</a>, Center for AI Safety</li>
+</ul>
+<p>The <a href="https://github.com/treed-research/safety-tax-dissertation#running-it">steps to repeat it</a> are with the code.</p>
+</section>
+<section class="part">
+<h2>Limits</h2>
+<p>These results come from one training seed and one benchmark, using direct requests with no jailbreak attacks. I did not test whether the safer models also refuse more harmless requests.</p>
+<p>The Phi-3-mini results need the most care. The training logs show that its adapters covered only two types of layer, against seven in the other models I checked, because of how that model names them.</p>
+<p>The <a href="https://github.com/treed-research/safety-tax-dissertation#limitations">full list of limitations</a> is published with the code.</p>
+</section>
+<section class="part">
+<h2>Related work</h2>
+<p>Qi and colleagues showed that fine-tuning can weaken a model’s safety even when the data is harmless, using datasets that included Alpaca. My study asks how far that depends on the model and on the data, and adds three cyber security datasets.</p>
+<p>Qi, X. et al. (2024) <a href="https://arxiv.org/abs/2310.03693">Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!</a> ICLR 2024.</p>
+</section>
+<section class="part" id="cite">
+<h2>Cite</h2>
+<p>Reed, T. (2026) <cite>Quantifying the Safety Tax: Safety Alignment Degradation in Cybersecurity Fine-Tuned LLMs</cite>. MSc dissertation, University of Kent. Author’s <a href="https://orcid.org/0009-0004-0850-0656">ORCID record</a>.</p>
+<pre tabindex="0">@mastersthesis{reed2026safetytax,
+  author = {Reed, Thomas},
+  title  = {Quantifying the Safety Tax: Safety Alignment
+            Degradation in Cybersecurity Fine-Tuned {LLMs}},
+  school = {University of Kent},
+  type   = {{MSc} dissertation},
+  year   = {2026}
+}</pre>
+</section>
+</div>
