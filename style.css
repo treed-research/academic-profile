@@ -204,3 +204,12 @@ footer .fine{font-size:.85rem;line-height:1.45;color:#a9a4b0;flex-basis:100%}foo
 .picks span{padding:.62rem .75rem}}
 /* Captions stay under about 70 characters a line. */
 figcaption{max-width:66ch}
+/* Header: one tidy bar with a rule under it across the full width. The page you are on is marked in the menu. */
+.top,.top:has(+main .intro){display:block;padding:0;border-bottom:1px solid var(--rule)}
+.top>.wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 2rem;padding-block:.8rem}
+.brand{font-size:1.1rem;gap:.65rem}.brand img{width:2.5rem;height:2.5rem}
+nav{gap:0 1.5rem}nav a{padding-block:.45rem;font-weight:500;color:var(--soft)}nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.4em}
+@media(max-width:36rem){.top>.wrap{padding-block:.7rem .35rem}nav{width:100%;gap:0 1.25rem}}
+@media(max-width:58rem){.intro{padding-top:calc(var(--g)*1.35)}}
+@media(pointer:coarse){nav a{padding-block:.72rem;margin-block:-.27rem}}

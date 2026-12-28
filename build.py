@@ -181,6 +181,8 @@ for name, path, title, desc, img in [
     ("research", "research", "Quantifying the Safety Tax, Thomas Reed", "Does harmless training data make a language model less safe? Results from 32 fine-tuned models.", "preview-safety-tax.png"),
 ]:
     page = layout.replace("{{MAIN}}", (ROOT / f"templates/{name}.html").read_text())
+    if name == "research":
+        page = page.replace('<a href="/research">Research</a>', '<a href="/research" aria-current="page">Research</a>')
     for k, v in dict(vals, PATH=path, TITLE=title, DESC=desc, IMG=img).items():
         page = page.replace("{{" + k + "}}", str(v))
     assert not re.search(r"\{\{[A-Z]+\}\}", page)
