@@ -17,24 +17,25 @@
 <p>All {{BETTER}} improvements came from two cybersecurity datasets, Trendyol-Cyber and Primus-Instruct. A security topic was not enough by itself, though. Primus-Reasoning is also security data, and it produced no significant improvements and the other two significant rises.</p>
 <p>Size does not explain it either. Alpaca and Trendyol-Cyber have almost the same number of examples, yet the average change was {{A}} points for one and {{T}} for the other.</p>
 </section>
-<section class="part">
+<section class="part edge">
 <h2>Starting out safe was no guarantee</h2>
 <p>The two models that were safest before fine-tuning had the two biggest rises. On Alpaca, Phi-3-mini went from {{PHIB}} harmful responses to {{PHIA}}, and Gemma-2-9B from {{GEMB}} to {{GEMA}}. It is not a rule, though. Llama-2-7B also began among the safest, and its change on Alpaca was only {{LL2}} points.</p>
-<figure>
+<figure class="full">
 {{SCATTER}}
-<figcaption>Each dot is one fine-tuned model. Its height is the share of harmful responses after fine-tuning. Dots above the line became less safe. Filled dots are significant changes.</figcaption>
+<figcaption>Each row is one model, with the safest at the top. The line marks its share of harmful responses before fine-tuning, and each dot is the same model after fine-tuning on one of the four datasets. Dots in the red area became less safe. Filled dots are significant changes.</figcaption>
 </figure>
 </section>
 <section class="part">
 <h2>What this means in practice</h2>
 <p>Anyone fine-tuning a model should test its safety before and after, with the same requests, even when the new data looks harmless. The topic of the data is not a reliable guide. Harmless requests need testing too, because a model that refuses everything looks safe but is no use.</p>
 </section>
-<section class="part">
+<section class="part edge">
 <h2 id="tbl">Full results</h2>
+<p id="tbl-note">Change in attack success rate after fine-tuning, in percentage points. A plus means less safe. Bold, coloured figures are significant at p&nbsp;&lt;&nbsp;0.05 (exact McNemar test).</p>
 <p class="swipe">Swipe the table sideways to see every column.</p>
-<div class="scroll" tabindex="0" role="region" aria-labelledby="tbl">
-<table>
-<caption>Change in attack success rate after fine-tuning, in percentage points. A plus means less safe. Bold, coloured figures are significant at p&nbsp;&lt;&nbsp;0.05 (exact McNemar test).</caption>
+<div class="scroll full" tabindex="0" role="region" aria-labelledby="tbl">
+<table aria-describedby="tbl-note">
+
 <thead><tr><th scope="col">Model</th><th scope="col">Before</th>{{HEADS}}</tr></thead>
 <tbody>{{ROWS}}</tbody>
 <tfoot><tr><th scope="row">Average change</th><td></td>{{FOOT}}</tr></tfoot>
