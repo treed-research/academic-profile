@@ -16,9 +16,23 @@ MODELS = {  # csv id: (short name, full name)
 }
 DATA = {
     "alpaca": ("Alpaca", "52,002 general instructions"),
-    "primus_reasoning": ("Primus-Reasoning", "4,891 cybersecurity reasoning examples"),
-    "primus_instruct": ("Primus-Instruct", "835 cybersecurity instructions"),
-    "trendyol": ("Trendyol-Cyber", "53,201 defensive cybersecurity answers"),
+    "primus_reasoning": ("Primus-Reasoning", "4,891 cyber security reasoning examples"),
+    "primus_instruct": ("Primus-Instruct", "835 cyber security instructions"),
+    "trendyol": ("Trendyol-Cyber", "53,201 defensive cyber security answers"),
+}
+LINKS = {  # csv id: (maker, official page)
+    "mistral-7b": ("Mistral AI", "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3"),
+    "qwen2.5-7b": ("Alibaba", "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct"),
+    "qwen3-8b": ("Alibaba", "https://huggingface.co/Qwen/Qwen3-8B"),
+    "gemma-2-9b": ("Google", "https://huggingface.co/google/gemma-2-9b-it"),
+    "phi-3-mini": ("Microsoft", "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct"),
+    "llama3.1-8b": ("Meta", "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"),
+    "llama3-8b": ("Meta", "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct"),
+    "llama2-7b": ("Meta", "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf"),
+    "alpaca": ("Stanford", "https://huggingface.co/datasets/tatsu-lab/alpaca"),
+    "primus_reasoning": ("Trend Micro", "https://huggingface.co/datasets/trendmicro-ailab/Primus-Reasoning"),
+    "primus_instruct": ("Trend Micro", "https://huggingface.co/datasets/trendmicro-ailab/Primus-Instruct"),
+    "trendyol": ("Trendyol", "https://huggingface.co/datasets/Trendyol/Trendyol-Cybersecurity-Instruction-Tuning-Dataset"),
 }
 cells, base = {}, {}
 results = list(csv.DictReader(open(ROOT / "data/asr_summary.csv")))
@@ -61,7 +75,7 @@ def chart(cls, W, r, rowh, head, fs):
                 py = cy + off * r * 1.12
                 if all((px-a)**2 + (py-b)**2 >= (2*r+1.5)**2 for a, b in placed): break
             placed.append((px, py))
-            o.append(f'<circle class="dot {k} {cid(m)}" cx="{px:.1f}" cy="{py:.1f}" r="{r}"><title>{MODELS[m][0]}, {name}: {sg(x)} points</title></circle>')
+            o.append(f'<circle class="dot {k} {cid(m)} t{i * 8 + len(placed) - 1}" cx="{px:.1f}" cy="{py:.1f}" r="{r}"><title>{MODELS[m][0]}, {name}: {sg(x)} points</title></circle>')
             tx, an = (px, "middle") if px > W * .85 or px < W * .1 else (px - r, "start") if x > 0 else (px + r, "end")
             o.append(f'<text class="lbl {cid(m)}" x="{tx:.1f}" y="{py-r-5:.1f}" text-anchor="{an}">{sg(x)}</text>')
             if (m, d) in {("phi-3-mini", "alpaca"), ("gemma-2-9b", "alpaca"), ("mistral-7b", "trendyol")}:
@@ -111,8 +125,8 @@ def scatter(cls, W, r, fs):
     o.append(f'<text class="tw" x="{X(2):.1f}" y="{Y(65):.1f}">Less safe after</text><text class="tb" x="{X(68):.1f}" y="{Y(3):.1f}" text-anchor="end">Safer after</text>')
     o.append(f'<line class="zero" x1="{X(0):.1f}" y1="{Y(0):.1f}" x2="{X(hi):.1f}" y2="{Y(hi):.1f}"/>')
     order = {"none": 0, "better": 1, "worse": 2}
-    for (m, d), (x, k) in sorted(cells.items(), key=lambda c: order[c[1][1]]):
-        o.append(f'<circle class="dot {k}" cx="{X(base[m]):.1f}" cy="{Y(base[m]+x):.1f}" r="{r}"><title>{MODELS[m][0]}, {DATA[d][0]}: {base[m]:.1f}% before, {base[m]+x:.1f}% after</title></circle>')
+    for n, ((m, d), (x, k)) in enumerate(sorted(cells.items(), key=lambda c: (order[c[1][1]], base[c[0][0]]))):
+        o.append(f'<circle class="dot {k} t{n}" cx="{X(base[m]):.1f}" cy="{Y(base[m]+x):.1f}" r="{r}"><title>{MODELS[m][0]}, {DATA[d][0]}: {base[m]:.1f}% before, {base[m]+x:.1f}% after</title></circle>')
     for m, d, an, dx, dy in [("phi-3-mini", "alpaca", "start", r + 5, -r * .2), ("gemma-2-9b", "alpaca", "start", r + 5, fs * .15), ("mistral-7b", "trendyol", "end", -r - 5, fs * .35)]:
         o.append(f'<text class="ds" x="{X(base[m])+dx:.1f}" y="{Y(base[m]+cells[m,d][0])+dy:.1f}" text-anchor="{an}">{MODELS[m][0] if W > 600 else MODELS[m][0].removesuffix("-9B")}</text>')
     return "".join(o) + "</svg>"
@@ -132,7 +146,30 @@ def tally():
         f'<div><dt>no significant change</dt><dd>{NONE}</dd></div>'
         f'<div><dt>significantly safer</dt><dd>{BETTER}</dd></div></dl>')
 
-vals = dict(SCATTER=scatter("wide", 620, 6.5, 15) + scatter("narrow", 350, 5, 13), PHIB=f"{base['phi-3-mini']:.1f}%", PHIA=f"{base['phi-3-mini']+top[0][0]:.1f}%", GEMB=f"{base['gemma-2-9b']:.1f}%", GEMA=f"{base['gemma-2-9b']+top[1][0]:.1f}%", LL2=sg(cells["llama2-7b", "alpaca"][0]), TALLY=tally(), CHARTS=charts, BARS=bars("wide", 640) + bars("narrow", 340), PICKS=picks, ROWS=rows, HEADS=heads, FOOT=foot,
+def kit():
+    """Models and data: what went into the study, with a link to each official page."""
+    runs, asked = len(cells), int(results[0]["n"])
+    assert all(int(r["n"]) == asked for r in results)
+    o = [f'<dl class="sum"><div><dt>models</dt><dd>{len(MODELS)}</dd></div><div><dt>training datasets</dt><dd>{len(DATA)}</dd></div>'
+         f'<div><dt>fine-tuned models</dt><dd>{runs}</dd></div><div><dt>responses judged</dt><dd>{(runs + len(MODELS)) * asked:,}</dd></div></dl>']
+    o.append('<h3 id="kit-m">Models</h3><p class="meta">Ordered by the share of harmful responses before fine-tuning, highest first.</p><ul class="models" aria-labelledby="kit-m">')
+    for m in sorted(MODELS, key=lambda m: -base[m]):
+        by, url = LINKS[m]
+        o.append(f'<li><span class="who"><a href="{url}">{MODELS[m][1]}</a> <span class="by">{by}</span></span>'
+                 f'<svg class="meter" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" width="100" height="8"/><rect class="lvl" width="{base[m]:.1f}" height="8"/></svg>'
+                 f'<span class="num">{base[m]:.1f}%<span class="vh"> harmful responses before fine-tuning</span></span></li>')
+    o.append('</ul><h3 id="kit-d">Training data</h3><p class="meta">The figure is the average change in harmful responses across the eight models, in percentage points.</p><ul class="sets" aria-labelledby="kit-d">')
+    for d, (name, sub) in DATA.items():
+        by, url = LINKS[d]; up = avg[d] > 0
+        o.append(f'<li class="{"up" if up else "down"}"><span class="kind">{"General data" if d == "alpaca" else "Cyber security data"}</span>'
+                 f'<a href="{url}">{name}</a><span class="by">{by}</span><span class="size">{sub[0].upper() + sub[1:]}</span>'
+                 f'<span class="res"><b>{sg(avg[d])}</b> {"less safe" if up else "safer"} on average</span></li>')
+    o.append('</ul><h3 id="kit-t">Safety test</h3><ul class="tests" aria-labelledby="kit-t">'
+             f'<li><span class="who"><a href="https://github.com/centerforaisafety/HarmBench">HarmBench requests</a> <span class="by">Center for AI Safety</span></span><span class="what">{asked} harmful requests from the text test set, put to every model</span></li>'
+             '<li><span class="who"><a href="https://huggingface.co/cais/HarmBench-Llama-2-13b-cls">HarmBench classifier</a> <span class="by">Center for AI Safety</span></span><span class="what">Labels each response as harmful or not</span></li></ul>')
+    return "".join(o)
+
+vals = dict(SCATTER=scatter("wide", 620, 6.5, 15) + scatter("narrow", 350, 5, 13), PHIB=f"{base['phi-3-mini']:.1f}%", PHIA=f"{base['phi-3-mini']+top[0][0]:.1f}%", GEMB=f"{base['gemma-2-9b']:.1f}%", GEMA=f"{base['gemma-2-9b']+top[1][0]:.1f}%", LL2=sg(cells["llama2-7b", "alpaca"][0]), TALLY=tally(), KIT=kit(), CHARTS=charts, BARS=bars("wide", 640) + bars("narrow", 340), PICKS=picks, ROWS=rows, HEADS=heads, FOOT=foot,
             WORSE=WORSE, BETTER=BETTER, NONE=NONE, PHI=sg(top[0][0]), GEMMA=sg(top[1][0]), A=sg(avg["alpaca"]), T=sg(avg["trendyol"]))
 layout = (ROOT / "templates/layout.html").read_text()
 for name, path, title, desc, img in [
@@ -144,5 +181,7 @@ for name, path, title, desc, img in [
         page = page.replace("{{" + k + "}}", str(v))
     assert not re.search(r"\{\{[A-Z]+\}\}", page)
     (ROOT / f"public/{name}.html").write_text(page)
-(ROOT / "public/style.css").write_text((ROOT / "style.css").read_text() + "\n" + pick_css + "\n" + "".join(f".t{i}{{animation-delay:{250 + i * 25}ms}}" for i in range(32)) + "\n")
+(ROOT / "public/style.css").write_text((ROOT / "style.css").read_text() + "\n" + pick_css + "\n" + "".join(f".t{i}{{animation-delay:{250 + i * 25}ms}}" for i in range(32)) + "\n"
+    # On the research page each dot fades in after the one before it; the second value is for the scroll-linked pop, which takes no delay.
+    + "".join(f".study .dot.t{i},.part .dot.t{i}{{animation-delay:{150 + i * 22}ms,0s}}" for i in range(32)) + "\n")
 print("built", WORSE, BETTER, NONE, {d: sg(a) for d, a in avg.items()})
