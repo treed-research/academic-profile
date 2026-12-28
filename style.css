@@ -173,13 +173,14 @@ ol.qs{list-style:none;padding:0;margin:0;max-width:46rem}
 .qs strong{display:block;font-weight:500}
 .qs p{margin:.35rem 0 0;font-size:1rem;line-height:1.5;color:var(--soft);max-width:38rem}
 /* On a phone or tablet the intro is only as tall as its words, so no empty bands sit above the headline or below the links. Its text grows a little with the screen (--g). */
-@media(max-width:58rem){.intro{--g:clamp(16px,calc(1.9vw + 1.75svh - 4.5px),21px);min-height:0;justify-content:flex-start;padding-block:calc(var(--g)*1.4) calc(var(--g)*1.6)}
+@media(max-width:58rem){.intro{--g:clamp(16px,calc(1.9vw + 1.75svh - 4.5px),21px);min-height:0;justify-content:flex-start;padding-block:calc(var(--g)*.7) calc(var(--g)*1.6)}
+.top:has(+main .intro){padding-bottom:.9rem}
 .intro h1{font-size:calc(var(--g)*2.1);max-width:none}.intro-foot{margin-top:calc(var(--g)*1.5);gap:calc(var(--g)*1.1)}.intro-foot>p:first-child{font-size:calc(var(--g)*1.1)}
 .intro .down{margin-top:calc(var(--g)*1.6)}}
 /* On wider screens the featured card follows the intro directly: it no longer sits in the middle of an otherwise empty screen. */
 @media(min-width:46.01rem){.featured{min-height:0;justify-content:flex-start;padding-block:clamp(1.25rem,2.5vw,2rem) clamp(2.5rem,5vw,4rem)}}
-/* The desktop intro stops growing at 40rem, so a tall monitor does not leave a band of empty page under the links. */
-@media(min-width:58.01rem){.intro{min-height:min(calc(100svh - 5.25rem),40rem)}}
+/* The desktop intro is as tall as its words too, with the headline close under the menu. */
+@media(min-width:58.01rem){.intro{min-height:0;justify-content:flex-start;padding-block:clamp(2rem,3.5vw,3rem) clamp(2.5rem,4vw,3.5rem)}}
 /* Footer: who to contact, where else to find the work, and the small print. */
 footer .wrap{display:grid;grid-template-columns:1fr;gap:1.1rem;align-items:start}
 footer p{margin:0;display:flex;flex-wrap:wrap;gap:.2rem 1.5rem}
