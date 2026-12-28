@@ -139,10 +139,10 @@ a{transition:color .15s}
 .home section.part>*{max-width:none}.home section.part>h2{max-width:12ch}.home section.part>p{max-width:40rem}
 }
 @media(max-width:46rem){.panel{margin-inline:calc(-1*clamp(1.25rem,4vw,2.5rem));border-radius:0;padding-inline:clamp(1.25rem,4vw,2.5rem);padding-block:2.25rem}.panels{gap:0}}
-/* On a phone the featured card is taller than the screen, so the whole section goes dark edge to edge and lands flush with the top: no white band above the card. Its first screen is the heading, the question and the two links, centred, and the charts start on the next screen instead of peeking in half cut. 6.7rem is the space above the text: section padding, heading and card padding. */
-@media(max-width:46rem){.featured{background:var(--ink);color:#fff}#work{scroll-margin-top:-1rem}.panel .pitch{height:auto;min-height:calc(100svh - 6.7rem);justify-content:center;padding-bottom:1.75rem}.panel .links{margin-top:0!important}.panel h3{font-size:clamp(1.6rem,8.4vw,2.5rem)}}
-/* Short phones get tighter spacing so the two links still fit on that first screen. */
-@media(max-width:46rem) and (max-height:38rem){.featured{padding-top:.5rem}.panels{margin-top:.75rem}.panel{padding-top:1.5rem}.panel .pitch{min-height:calc(100svh - 4.45rem);padding-bottom:1rem}.panel .links{padding-top:1rem}}
+/* On a phone the featured card is taller than the screen, so the whole section goes dark edge to edge and lands flush with the top: no white band above the card. Its first screen is the heading, the question and the two links, and the charts start on the next screen instead of peeking in half cut. The text size follows the screen's width and height (--f), so that block fills the first screen on any phone without leaving empty space. 6.7rem is the space above the text: section padding, heading and card padding. */
+@media(max-width:46rem){.featured{background:var(--ink);color:#fff}#work{scroll-margin-top:-1rem}
+.panel .pitch{--f:clamp(14px,calc(2.64vw + 1.94svh - 6.3px),24px);font-size:var(--f);height:auto;min-height:calc(100svh - 6.7rem);justify-content:space-between;padding-bottom:1.75rem}
+.panel .pitch h3{font-size:1.95em;margin-block:.4em .6em;max-width:none}.panel .pitch>p+p{margin-top:.85em}.panel .pitch .links{margin-top:0!important;padding-top:.9em;gap:.2em 1.6em}}
 
 ol.qs{list-style:none;padding:0;margin:0;max-width:46rem}
 .home .qs li{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:0 1rem;align-items:baseline}
