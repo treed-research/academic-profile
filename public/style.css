@@ -180,6 +180,12 @@ ol.qs{list-style:none;padding:0;margin:0;max-width:46rem}
 @media(min-width:46.01rem){.featured{min-height:0;justify-content:flex-start;padding-block:clamp(1.25rem,2.5vw,2rem) clamp(2.5rem,5vw,4rem)}}
 /* The desktop intro stops growing at 40rem, so a tall monitor does not leave a band of empty page under the links. */
 @media(min-width:58.01rem){.intro{min-height:min(calc(100svh - 5.25rem),40rem)}}
+/* Footer: who to contact, where else to find the work, and the small print. */
+footer .wrap{display:grid;grid-template-columns:1fr;gap:1.1rem;align-items:start}
+footer p{margin:0;display:flex;flex-wrap:wrap;gap:.2rem 1.5rem}
+footer .who{flex-direction:column;gap:.15rem;color:var(--ink)}footer .who a,footer .where a{font-weight:500;min-height:2.75rem;display:inline-flex;align-items:center}
+footer .where{color:var(--ink)}footer .fine{font-size:.9rem;flex-direction:column;gap:.1rem}
+@media(min-width:46.01rem){footer .wrap{grid-template-columns:auto auto 1fr;gap:1rem clamp(2rem,6vw,5rem)}footer .fine{text-align:right;align-items:flex-end}footer .who a,footer .where a{min-height:0}}
 
 .study:has(#m-mistral-7b:checked) .dot:not(.m-mistral-7b){opacity:.13}.study:has(#m-mistral-7b:checked) .lbl.m-mistral-7b{display:block}.study:has(#m-mistral-7b:checked) .note{display:none}
 .study:has(#m-qwen2-5-7b:checked) .dot:not(.m-qwen2-5-7b){opacity:.13}.study:has(#m-qwen2-5-7b:checked) .lbl.m-qwen2-5-7b{display:block}.study:has(#m-qwen2-5-7b:checked) .note{display:none}
