@@ -8,9 +8,19 @@ body{font:400 1.0625rem/1.6 Fira,system-ui,sans-serif;color:var(--ink);backgroun
 a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.22em}a:hover{color:var(--red)}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .wrap{width:100%;max-width:72rem;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 2rem;padding-block:1.4rem}
-.brand{display:flex;align-items:center;gap:.7rem;font-weight:600;font-size:1.15rem;text-decoration:none}.brand img{width:2.75rem;height:2.75rem;border-radius:50%}
-nav{display:flex;flex-wrap:wrap;gap:0 1.6rem}nav a{text-decoration:none;padding-block:.35rem}nav a:hover{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px}
+/* Header: his photo and name with a line saying what he does, and the menu as one pale grey control. The page you are on is the dark chip. No rule under it: the header belongs to the page. */
+.top>.wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem 2rem;padding-block:1.15rem .35rem}
+.brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;line-height:1.2}.brand img{width:3rem;height:3rem;border-radius:50%}
+.brand .name{display:block;font-weight:600;font-size:1.3rem;letter-spacing:-.015em}.brand .role{display:block;color:var(--soft);font-size:.95rem;margin-top:.1rem}
+.brand:hover{color:inherit}.brand:hover .name{color:var(--red)}
+nav{display:flex;gap:.2rem;padding:.25rem;background:var(--side-b);border-radius:8px}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:2.4rem;padding:0 .95rem;border-radius:5px;text-decoration:none;font-weight:500;color:var(--soft);white-space:nowrap}
+nav a:hover{background:#fff;color:var(--ink)}
+nav a[aria-current=page],nav a[aria-current=page]:hover{background:var(--ink);color:#fff}
+nav a:focus-visible{outline-offset:1px}
+@media(max-width:42rem){.top>.wrap{gap:.8rem;padding-block:.9rem .2rem}.brand img{width:2.75rem;height:2.75rem}.brand .name{font-size:1.2rem}
+nav{width:100%}nav a{flex:1 1 auto;min-height:2.75rem;padding:0 .4rem;font-size:clamp(.9rem,4.1vw,1.0625rem)}}
+@media(pointer:coarse){nav a{min-height:2.75rem}}
 h1,h2,h3{font-weight:500;text-wrap:balance}
 h1{font-size:clamp(1.85rem,4vw,2.9rem);line-height:1.12;letter-spacing:-.02em;max-width:24ch}
 h2{font-size:1.25rem;line-height:1.25;letter-spacing:-.01em}
@@ -83,7 +93,7 @@ tfoot th,tfoot td{font-weight:600;border-bottom:0}
 @media(max-width:58rem){section.part{grid-template-columns:minmax(0,1fr);padding-block:2.25rem}section.part>*,section.part>h2{grid-column:1;grid-row:auto}section.part>h2{margin-bottom:.9rem;font-size:1.3rem}}
 @media(max-width:46rem){.strip dl{grid-template-columns:1fr;gap:.35rem;margin-top:1.4rem}.strip dl div{flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:.75rem;padding:0}.strip dd{min-width:2.6rem}}
 @media(max-width:42.5rem){.swipe{display:block!important;margin-bottom:.8rem}}
-@media(max-width:36rem){.wide{display:none!important}.narrow{display:block!important}nav{gap:0 clamp(.6rem,3.4vw,1rem);font-size:clamp(.9rem,4.2vw,1rem)}.picks span{padding:.45rem .65rem}}
+@media(max-width:36rem){.wide{display:none!important}.narrow{display:block!important}.picks span{padding:.45rem .65rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot{transition:none}.pip,.bb,.bw,svg .val{animation:none}}
 /* Modern effects in plain CSS, so the site needs no scripts. Older browsers simply skip them. */
 @view-transition{navigation:auto}
@@ -156,7 +166,6 @@ a{transition:color .15s}
 .panels.solo{grid-template-columns:minmax(0,1fr)}.panels.solo .strip .wide{display:block}.panels.solo .strip .narrow{display:none}
 .panels.solo .panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(2rem,5vw,4rem);align-items:center;padding:clamp(1.75rem,3vw,2.5rem)}
 .panels.solo .panel h3{font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.15;margin-block:.6rem .9rem}.panels.solo .panel .links{padding-top:1.1rem}
-.top:has(+main .intro){display:flex}
 .home section.part{grid-template-columns:minmax(0,4fr) minmax(0,8fr);padding-block:clamp(2.25rem,4.5vw,3.5rem);scroll-margin-top:0}
 #work{scroll-margin-top:-1rem}
 .home section.part>*{max-width:none}.home section.part>h2{max-width:12ch}.home section.part>p{max-width:40rem}
@@ -174,7 +183,6 @@ ol.qs{list-style:none;padding:0;margin:0;max-width:46rem}
 .qs p{margin:.35rem 0 0;font-size:1rem;line-height:1.5;color:var(--soft);max-width:38rem}
 /* On a phone or tablet the intro is only as tall as its words, so no empty bands sit above the headline or below the links. Its text grows a little with the screen (--g). */
 @media(max-width:58rem){.intro{--g:clamp(16px,calc(1.9vw + 1.75svh - 4.5px),21px);min-height:0;justify-content:flex-start;padding-block:calc(var(--g)*.7) calc(var(--g)*1.6)}
-.top:has(+main .intro){padding-bottom:.9rem}
 .intro h1{font-size:calc(var(--g)*2.1);max-width:none}.intro-foot{margin-top:calc(var(--g)*1.5);gap:calc(var(--g)*1.1)}.intro-foot>p:first-child{font-size:calc(var(--g)*1.1)}
 .intro .down{margin-top:calc(var(--g)*1.6)}}
 /* On wider screens the featured card follows the intro directly: it no longer sits in the middle of an otherwise empty screen. */
@@ -199,17 +207,8 @@ footer .fine{font-size:.85rem;line-height:1.45;color:var(--soft);flex-basis:100%
 @media(min-width:36.01rem){footer .fine span{display:inline}footer .fine span+span::before{content:"·";margin-inline:.5rem}}
 @media(min-width:62rem){footer .fine{flex-basis:auto;margin-left:auto;white-space:nowrap}}
 /* Touch screens: every link and filter chip is at least 44px tall to tap, without moving anything on the page. */
-@media(pointer:coarse){nav a{padding-block:.75rem;margin-block:-.4rem}
-.links a,.kit a,footer a,.open a,.profiles a{padding-block:.7rem}
+@media(pointer:coarse){.links a,.kit a,footer a,.open a,.profiles a{padding-block:.7rem}
 .picks span{padding:.62rem .75rem}}
 /* Captions stay under about 70 characters a line. */
 figcaption{max-width:66ch}
-/* Header: one tidy bar with a rule under it across the full width. The page you are on is marked in the menu. */
-.top,.top:has(+main .intro){display:block;padding:0;border-bottom:1px solid var(--rule)}
-.top>.wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 2rem;padding-block:.8rem}
-.brand{font-size:1.1rem;gap:.65rem}.brand img{width:2.5rem;height:2.5rem}
-nav{gap:0 1.5rem}nav a{padding-block:.45rem;font-weight:500;color:var(--soft)}nav a:hover{color:var(--ink)}
-nav a[aria-current=page]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.4em}
-@media(max-width:36rem){.top>.wrap{padding-block:.7rem .35rem}nav{width:100%;gap:0 1.25rem}}
 @media(max-width:58rem){.intro{padding-top:calc(var(--g)*1.35)}}
-@media(pointer:coarse){nav a{padding-block:.72rem;margin-block:-.27rem}}
