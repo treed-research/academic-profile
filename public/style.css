@@ -181,12 +181,6 @@ ol.qs{list-style:none;padding:0;margin:0;max-width:46rem}
 @media(min-width:46.01rem){.featured{min-height:0;justify-content:flex-start;padding-block:clamp(1.25rem,2.5vw,2rem) clamp(2.5rem,5vw,4rem)}}
 /* The desktop intro is as tall as its words too, with the headline close under the menu. */
 @media(min-width:58.01rem){.intro{min-height:0;justify-content:flex-start;padding-block:clamp(2rem,3.5vw,3rem) clamp(2.5rem,4vw,3.5rem)}}
-/* Footer: who to contact, where else to find the work, and the small print. */
-footer .wrap{display:grid;grid-template-columns:1fr;gap:1.1rem;align-items:start}
-footer p{margin:0;display:flex;flex-wrap:wrap;gap:.2rem 1.5rem}
-footer .who{flex-direction:column;gap:.15rem;color:var(--ink)}footer .who a,footer .where a{font-weight:500;min-height:2.75rem;display:inline-flex;align-items:center}
-footer .where{color:var(--ink)}footer .fine{font-size:.9rem;flex-direction:column;gap:.1rem}
-@media(min-width:46.01rem){footer .wrap{grid-template-columns:auto auto 1fr;gap:1rem clamp(2rem,6vw,5rem)}footer .fine{text-align:right;align-items:flex-end}footer .who a,footer .where a{min-height:0}}
 /* The results table fits a phone without sideways scrolling: short names, tighter cells, smaller figures. */
 .short{display:none}
 @media(max-width:42.5rem){table{min-width:0;font-size:clamp(.72rem,3.35vw,.9rem);table-layout:fixed}table .full{display:none}table .short{display:inline}
@@ -195,6 +189,15 @@ th,td{padding:.5rem .15rem}th:first-child{width:27%}thead th:nth-child(2),tbody 
 .home .qs li{display:block}
 /* The citation block wraps on a phone instead of scrolling sideways. */
 @media(max-width:42.5rem){pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem}}
+/* Footer: a compact dark band that ends the page. Name and contact, profile links, then the small print. */
+body{display:flex;flex-direction:column;min-height:100svh}main{flex:1 0 auto}
+footer{background:var(--ink);color:#c9c5ce;border-top:0;margin-top:clamp(1.5rem,4vw,3rem);padding-block:1.35rem calc(1.1rem + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:.7rem clamp(1.75rem,5vw,4rem)}
+footer p{margin:0;max-width:none}footer .who>*,footer .where>*{margin-right:1.1rem}footer .who>:last-child,footer .where>:last-child{margin-right:0}
+footer strong{color:#fff;font-weight:600}footer a{color:#fff;font-weight:500;text-decoration-color:var(--glow)}footer a:hover{color:var(--glow)}
+footer .fine{font-size:.85rem;line-height:1.45;color:#a9a4b0;flex-basis:100%}footer .fine span{display:block}
+@media(min-width:36.01rem){footer .fine span{display:inline}footer .fine span+span::before{content:"·";margin-inline:.5rem}}
+@media(min-width:62rem){footer .fine{flex-basis:auto;margin-left:auto;white-space:nowrap}}
 /* Touch screens: every link and filter chip is at least 44px tall to tap, without moving anything on the page. */
 @media(pointer:coarse){nav a{padding-block:.75rem;margin-block:-.4rem}
 .links a,.kit a,footer a,.open a,.profiles a{padding-block:.7rem}
