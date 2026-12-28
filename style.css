@@ -195,3 +195,9 @@ th,td{padding:.5rem .15rem}th:first-child{width:27%}thead th:nth-child(2),tbody 
 .home .qs li{display:block}
 /* The citation block wraps on a phone instead of scrolling sideways. */
 @media(max-width:42.5rem){pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem}}
+/* Touch screens: every link and filter chip is at least 44px tall to tap, without moving anything on the page. */
+@media(pointer:coarse){nav a{padding-block:.75rem;margin-block:-.4rem}
+.links a,.kit a,footer a,.open a,.profiles a{padding-block:.7rem}
+.picks span{padding:.62rem .75rem}}
+/* Captions stay under about 70 characters a line. */
+figcaption{max-width:66ch}
