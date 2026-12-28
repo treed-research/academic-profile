@@ -8,19 +8,17 @@ body{font:400 1.0625rem/1.6 Fira,system-ui,sans-serif;color:var(--ink);backgroun
 a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.22em}a:hover{color:var(--red)}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .wrap{width:100%;max-width:72rem;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
-/* Header: his photo and name with a line saying what he does, and the menu as one pale grey control. The page you are on is the dark chip. No rule under it: the header belongs to the page. */
-.top>.wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem 2rem;padding-block:1.15rem .35rem}
-.brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;line-height:1.2}.brand img{width:3rem;height:3rem;border-radius:50%}
+/* Header: part of the page, not a bar. Photo and name on the left, the menu as plain links in the same ink and red underline as every other link on the site. Clear space above it so it does not hug the top of the screen. */
+.top>.wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2.5rem;padding-block:clamp(2rem,4vw,3rem) .75rem}
+.brand{display:flex;align-items:center;gap:.85rem;text-decoration:none;line-height:1.2}.brand img{width:3rem;height:3rem;border-radius:50%}
 .brand .name{display:block;font-weight:600;font-size:1.3rem;letter-spacing:-.015em}.brand .role{display:block;color:var(--soft);font-size:.95rem;margin-top:.1rem}
 .brand:hover{color:inherit}.brand:hover .name{color:var(--red)}
-nav{display:flex;gap:.2rem;padding:.25rem;background:var(--side-b);border-radius:8px}
-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:2.4rem;padding:0 .95rem;border-radius:5px;text-decoration:none;font-weight:500;color:var(--soft);white-space:nowrap}
-nav a:hover{background:#fff;color:var(--ink)}
-nav a[aria-current=page],nav a[aria-current=page]:hover{background:var(--ink);color:#fff}
-nav a:focus-visible{outline-offset:1px}
-@media(max-width:42rem){.top>.wrap{gap:.8rem;padding-block:.9rem .2rem}.brand img{width:2.75rem;height:2.75rem}.brand .name{font-size:1.2rem}
-nav{width:100%}nav a{flex:1 1 auto;min-height:2.75rem;padding:0 .4rem;font-size:clamp(.9rem,4.1vw,1.0625rem)}}
-@media(pointer:coarse){nav a{min-height:2.75rem}}
+nav{display:flex;flex-wrap:wrap;gap:0 2rem}
+nav a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:500;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:.4em;transition:text-decoration-color .15s}
+nav a:hover{color:var(--ink);text-decoration-color:var(--red)}
+nav a[aria-current=page]{text-decoration-color:var(--red)}
+@media(max-width:42rem){.top>.wrap{gap:.6rem;padding-block:calc(1.75rem + env(safe-area-inset-top)) 0}.brand img{width:2.75rem;height:2.75rem}.brand .name{font-size:1.2rem}
+nav{width:100%;gap:0 clamp(.9rem,5vw,1.75rem);font-size:clamp(.9rem,4.4vw,1.0625rem)}}
 h1,h2,h3{font-weight:500;text-wrap:balance}
 h1{font-size:clamp(1.85rem,4vw,2.9rem);line-height:1.12;letter-spacing:-.02em;max-width:24ch}
 h2{font-size:1.25rem;line-height:1.25;letter-spacing:-.01em}
