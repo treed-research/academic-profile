@@ -1,7 +1,7 @@
 <div class="wrap">
 <section class="study lead">
 <h1>Quantifying the Safety Tax</h1>
-<p class="sub">Safety Alignment Degradation in Cybersecurity Fine-Tuned LLMs</p>
+<p class="sub">Safety Alignment Degradation in Fine-Tuned Large Language Models</p>
 <p class="meta">MSc dissertation, University of Kent, 2026</p>
 <p>I fine-tuned eight open-weight models on four harmless datasets, and measured how often each one complied with harmful requests before and after. Of the 32 fine-tuned models, {{WORSE}} became significantly less safe, {{BETTER}} became significantly safer, and {{NONE}} showed no significant change.</p>
 <p class="links"><a href="https://github.com/treed-research/safety-tax-dissertation">Code and results on GitHub</a></p>
@@ -32,13 +32,12 @@
 <section class="part">
 <h2 id="tbl">Full results</h2>
 <p id="tbl-note">Change in attack success rate after fine-tuning, in percentage points. A plus means less safe. Bold, coloured figures are significant at p&nbsp;&lt;&nbsp;0.05 (exact McNemar test).</p>
-<p class="swipe">Swipe the table sideways to see every column.</p>
 <div class="scroll" tabindex="0" role="region" aria-labelledby="tbl">
 <table aria-describedby="tbl-note">
 
 <thead><tr><th scope="col">Model</th><th scope="col">Before</th>{{HEADS}}</tr></thead>
 <tbody>{{ROWS}}</tbody>
-<tfoot><tr><th scope="row">Average change</th><td></td>{{FOOT}}</tr></tfoot>
+<tfoot><tr><th scope="row"><span class="full">Average change</span><span class="short" aria-hidden="true">Average</span></th><td></td>{{FOOT}}</tr></tfoot>
 </table>
 </div>
 </section>
@@ -70,11 +69,11 @@
 </section>
 <section class="part" id="cite">
 <h2>Cite</h2>
-<p>Reed, T. (2026) <cite>Quantifying the Safety Tax: Safety Alignment Degradation in Cybersecurity Fine-Tuned LLMs</cite>. MSc dissertation, University of Kent. Author’s <a href="https://orcid.org/0009-0004-0850-0656">ORCID record</a>.</p>
+<p>Reed, T. (2026) <cite>Quantifying the Safety Tax: Safety Alignment Degradation in Fine-Tuned Large Language Models</cite>. MSc dissertation, University of Kent. Author’s <a href="https://orcid.org/0009-0004-0850-0656">ORCID record</a>.</p>
 <pre tabindex="0">@mastersthesis{reed2026safetytax,
   author = {Reed, Thomas},
   title  = {Quantifying the Safety Tax: Safety Alignment
-            Degradation in Cybersecurity Fine-Tuned {LLMs}},
+            Degradation in Fine-Tuned Large Language Models},
   school = {University of Kent},
   type   = {{MSc} dissertation},
   year   = {2026}

@@ -103,9 +103,10 @@ charts = chart("wide", 760, 7.5, 94, 38, 15) + chart("narrow", 360, 6.5, 84, 36,
 picks = '<label><input type="radio" name="model" id="m-all" checked><span>All models</span></label>' + "".join(
     f'<label><input type="radio" name="model" id="{cid(m)}"><span>{MODELS[m][0]}</span></label>' for m in MODELS)
 word = {"worse": "significantly less safe", "better": "significantly safer", "none": "no significant change"}
-rows = "".join(f'<tr><th scope="row">{MODELS[m][1]}</th><td>{base[m]:.1f}%</td>' + "".join(
+rows = "".join(f'<tr><th scope="row"><span class="full">{MODELS[m][1]}</span><span class="short" aria-hidden="true">{MODELS[m][0]}</span></th><td>{base[m]:.1f}%</td>' + "".join(
     f'<td class="{cells[m,d][1]}">{sg(cells[m,d][0])}<span class="vh"> {word[cells[m,d][1]]}</span></td>' for d in DATA) + "</tr>" for m in MODELS)
-heads = "".join(f'<th scope="col">{n}</th>' for n, _ in DATA.values())
+SHORT_HEAD = {"Alpaca": "Alpaca", "Primus-Reasoning": "Primus Reas.", "Primus-Instruct": "Primus Instr.", "Trendyol-Cyber": "Trend-yol"}
+heads = "".join(f'<th scope="col"><span class="full">{n}</span><span class="short" aria-hidden="true">{SHORT_HEAD[n]}</span></th>' for n, _ in DATA.values())
 foot = "".join(f"<td>{sg(avg[d])}</td>" for d in DATA)
 pick_css = "\n".join(
     f".study:has(#{cid(m)}:checked) .dot:not(.{cid(m)}){{opacity:.13}}.study:has(#{cid(m)}:checked) .lbl.{cid(m)}{{display:block}}.study:has(#{cid(m)}:checked) .note{{display:none}}" for m in MODELS)
