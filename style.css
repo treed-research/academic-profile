@@ -127,7 +127,6 @@ a{transition:color .15s}
 .intro{padding-block:clamp(2.25rem,5vw,4rem) clamp(2.5rem,5vw,3.75rem)}
 /* The intro fills the first screen, so the featured panel starts below it instead of being cut off. */
 .intro{min-height:calc(100svh - 7.75rem);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
-.intro .down{gap:.4rem;margin-top:clamp(2rem,6vh,4rem);align-self:flex-start;font-weight:500;display:inline-flex;align-items:center;min-height:2.75rem}
 @media(min-width:36.01rem){.intro{min-height:calc(100svh - 5.25rem)}}
 /* The featured section fills a screen of its own too, so jumping to it never lands half way into the next chart. */
 .featured{min-height:100svh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding-block:1.5rem}
@@ -169,9 +168,10 @@ a{transition:color .15s}
 .home section.part>*{max-width:none}.home section.part>h2{max-width:12ch}.home section.part>p{max-width:40rem}
 }
 @media(max-width:46rem){.panel{margin-inline:calc(-1*clamp(1.25rem,4vw,2.5rem));border-radius:0;padding-inline:clamp(1.25rem,4vw,2.5rem);padding-block:2.25rem}.panels{gap:0}}
-/* On a phone the featured card is taller than the screen, so the whole section goes dark edge to edge and lands flush with the top: no white band above the card. Its first screen is the heading, the question and the two links, and the charts start on the next screen instead of peeking in half cut. The text size follows the screen's width and height (--f), so that block fills the first screen on any phone without leaving empty space. 6.7rem is the space above the text: section padding, heading and card padding. */
+/* On a phone the featured card is taller than the screen, so the whole section goes dark edge to edge and lands flush with the top: no white band above the card. Its first screen is the heading, the question and the two links, and the charts start on the next screen instead of peeking in half cut. The text size follows the screen's width and height (--f), so that block fills the first screen on any phone without leaving empty space. 4.45rem is the space above the text: section padding, heading and card padding. */
 @media(max-width:46rem){.featured{background:var(--ink);color:#fff}#work{scroll-margin-top:-1rem}
-.panel .pitch{--f:clamp(14px,calc(2.64vw + 1.94svh - 6.3px),24px);font-size:var(--f);height:auto;min-height:calc(100svh - 6.7rem);justify-content:space-between;padding-bottom:1.75rem}
+.panels{margin-top:.75rem}.panel{padding-top:.5rem}
+.panel .pitch{--f:clamp(14px,calc(2.64vw + 1.94svh - 6.3px),24px);font-size:var(--f);height:auto;min-height:calc(100svh - 4.45rem);justify-content:space-between;padding-bottom:1.75rem}
 .panel .pitch h3{font-size:1.95em;margin-block:.4em .6em;max-width:none}.panel .pitch>p+p{margin-top:.85em}.panel .pitch .links{margin-top:0!important;padding-top:.9em;gap:.2em 1.6em}}
 
 ol.qs{list-style:none;padding:0;margin:0;max-width:46rem}
@@ -181,12 +181,21 @@ ol.qs{list-style:none;padding:0;margin:0;max-width:46rem}
 .qs p{margin:.35rem 0 0;font-size:1rem;line-height:1.5;color:var(--soft);max-width:38rem}
 /* On a phone or tablet the intro is only as tall as its words, so no empty bands sit above the headline or below the links. Its text grows a little with the screen (--g). */
 @media(max-width:58rem){.intro{--g:clamp(16px,calc(1.9vw + 1.75svh - 4.5px),21px);min-height:0;justify-content:flex-start;padding-block:calc(var(--g)*.7) calc(var(--g)*1.6)}
-.intro h1{font-size:calc(var(--g)*2.1);max-width:none}.intro-foot{margin-top:calc(var(--g)*1.5);gap:calc(var(--g)*1.1)}.intro-foot>p:first-child{font-size:calc(var(--g)*1.1)}
-.intro .down{margin-top:calc(var(--g)*1.6)}}
+.intro h1{font-size:calc(var(--g)*2.1);max-width:none}.intro-foot{margin-top:calc(var(--g)*1.5);gap:calc(var(--g)*1.1)}.intro-foot>p:first-child{font-size:calc(var(--g)*1.1)}}
 /* On wider screens the featured card follows the intro directly: it no longer sits in the middle of an otherwise empty screen. */
 @media(min-width:46.01rem){.featured{min-height:0;justify-content:flex-start;padding-block:clamp(1.25rem,2.5vw,2rem) clamp(2.5rem,5vw,4rem)}}
 /* The desktop intro is as tall as its words too, with the headline close under the menu. */
-@media(min-width:58.01rem){.intro{min-height:0;justify-content:flex-start;padding-block:clamp(2rem,3.5vw,3rem) clamp(2.5rem,4vw,3.5rem)}}
+@media(min-width:58.01rem){.intro{min-height:0;justify-content:flex-start;padding-block:clamp(1rem,4svh,3rem) clamp(1rem,3.5svh,3rem)}
+/* The spacing and the headline follow the screen's height, so the Featured heading and the title of the featured work are on the first screen of a laptop as well as a large monitor. */
+.top>.wrap{padding-top:clamp(1.25rem,4.5svh,3rem)}
+.intro h1{font-size:clamp(2.2rem,min(4.8vw,7.6svh),3.75rem)}
+.intro-foot{margin-top:clamp(1rem,3.6svh,3rem);gap:clamp(.6rem,2svh,1.25rem) 4rem}
+.featured{padding-top:clamp(.5rem,2.2svh,2rem)}
+.panels.solo .panel{align-items:start}}
+/* A short laptop screen (about 13 inches with the browser's bars showing): slightly smaller type and tighter card padding, so the title of the featured work still fits on the first screen. */
+@media(min-width:58.01rem) and (max-height:47.5rem){.intro h1{font-size:clamp(2.2rem,min(4.8vw,6.4svh),3.75rem)}
+.intro-foot>p:first-child{font-size:1.1rem}.featured>h2{font-size:1.6rem}.panels{margin-top:.75rem}
+.panels.solo .panel{padding-top:1.5rem}.panels.solo .panel h3{font-size:1.5rem;margin-block:.4rem .8rem}}
 /* The results table fits a phone without sideways scrolling: short names, tighter cells, smaller figures. */
 .short{display:none}
 @media(max-width:42.5rem){table{min-width:0;font-size:clamp(.72rem,3.35vw,.9rem);table-layout:fixed}table .full{display:none}table .short{display:inline}
