@@ -110,9 +110,9 @@ a{transition:color .15s}
 .chart .dot,.scatter .dot{animation:show .45s backwards,pop linear both;animation-timeline:auto,view(0% 8%);animation-range:normal,entry 0% entry calc(100% + 4rem)}
 .lvl{animation:grow linear both;animation-timeline:view(0% 6%);animation-range:entry 0% entry calc(100% + 7rem)}
 .study~.part>:not(h2){animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 6rem}
-/* Where supported, and where the charts sit below the first screen (phones and narrow windows), the dots fill in as they scroll into view. On a wide window the card is on the first screen, so there the dots pop in on a timer when the page opens. */
-@media(max-width:58rem){.panel .strip{view-timeline:--tally block}.strip .pip{animation:pop linear both;animation-timeline:--tally;animation-delay:0s}
-.strip .t0{animation-range:cover 5.0% cover 12.0%}.strip .t1{animation-range:cover 7.5% cover 14.5%}.strip .t2{animation-range:cover 10.0% cover 17.0%}.strip .t3{animation-range:cover 12.5% cover 19.5%}.strip .t4{animation-range:cover 16.0% cover 22.0%}.strip .t5{animation-range:cover 16.8% cover 22.8%}.strip .t6{animation-range:cover 17.6% cover 23.6%}.strip .t7{animation-range:cover 18.4% cover 24.4%}.strip .t8{animation-range:cover 19.2% cover 25.2%}.strip .t9{animation-range:cover 20.0% cover 26.0%}.strip .t10{animation-range:cover 20.8% cover 26.8%}.strip .t11{animation-range:cover 21.6% cover 27.6%}.strip .t12{animation-range:cover 22.4% cover 28.4%}.strip .t13{animation-range:cover 23.2% cover 29.2%}.strip .t14{animation-range:cover 24.0% cover 30.0%}.strip .t15{animation-range:cover 24.8% cover 30.8%}.strip .t16{animation-range:cover 25.6% cover 31.6%}.strip .t17{animation-range:cover 26.4% cover 32.4%}.strip .t18{animation-range:cover 27.2% cover 33.2%}.strip .t19{animation-range:cover 28.0% cover 34.0%}.strip .t20{animation-range:cover 28.8% cover 34.8%}.strip .t21{animation-range:cover 29.6% cover 35.6%}.strip .t22{animation-range:cover 30.4% cover 36.4%}.strip .t23{animation-range:cover 31.2% cover 37.2%}.strip .t24{animation-range:cover 32.0% cover 38.0%}.strip .t25{animation-range:cover 32.8% cover 38.8%}.strip .t26{animation-range:cover 33.6% cover 39.6%}.strip .t27{animation-range:cover 34.4% cover 40.4%}.strip .t28{animation-range:cover 35.2% cover 41.2%}.strip .t29{animation-range:cover 36.0% cover 42.0%}.strip .t30{animation-range:cover 36.8% cover 42.8%}.strip .t31{animation-range:cover 37.6% cover 43.6%}}
+/* Where supported, the dots fill in as the charts scroll into view, since they sit below the first screen at every size. */
+.panel .strip{view-timeline:--tally block}.strip .pip{animation:pop linear both;animation-timeline:--tally;animation-delay:0s}
+.strip .t0{animation-range:cover 5.0% cover 12.0%}.strip .t1{animation-range:cover 7.5% cover 14.5%}.strip .t2{animation-range:cover 10.0% cover 17.0%}.strip .t3{animation-range:cover 12.5% cover 19.5%}.strip .t4{animation-range:cover 16.0% cover 22.0%}.strip .t5{animation-range:cover 16.8% cover 22.8%}.strip .t6{animation-range:cover 17.6% cover 23.6%}.strip .t7{animation-range:cover 18.4% cover 24.4%}.strip .t8{animation-range:cover 19.2% cover 25.2%}.strip .t9{animation-range:cover 20.0% cover 26.0%}.strip .t10{animation-range:cover 20.8% cover 26.8%}.strip .t11{animation-range:cover 21.6% cover 27.6%}.strip .t12{animation-range:cover 22.4% cover 28.4%}.strip .t13{animation-range:cover 23.2% cover 29.2%}.strip .t14{animation-range:cover 24.0% cover 30.0%}.strip .t15{animation-range:cover 24.8% cover 30.8%}.strip .t16{animation-range:cover 25.6% cover 31.6%}.strip .t17{animation-range:cover 26.4% cover 32.4%}.strip .t18{animation-range:cover 27.2% cover 33.2%}.strip .t19{animation-range:cover 28.0% cover 34.0%}.strip .t20{animation-range:cover 28.8% cover 34.8%}.strip .t21{animation-range:cover 29.6% cover 35.6%}.strip .t22{animation-range:cover 30.4% cover 36.4%}.strip .t23{animation-range:cover 31.2% cover 37.2%}.strip .t24{animation-range:cover 32.0% cover 38.0%}.strip .t25{animation-range:cover 32.8% cover 38.8%}.strip .t26{animation-range:cover 33.6% cover 39.6%}.strip .t27{animation-range:cover 34.4% cover 40.4%}.strip .t28{animation-range:cover 35.2% cover 41.2%}.strip .t29{animation-range:cover 36.0% cover 42.0%}.strip .t30{animation-range:cover 36.8% cover 42.8%}.strip .t31{animation-range:cover 37.6% cover 43.6%}
 .grow .bb,.grow .bw{animation:grow linear both;animation-timeline:--fig;animation-range:entry 25% entry 100%}
 .grow .val{animation:show linear both;animation-timeline:--fig;animation-range:entry 80% entry 100%}
 }}
@@ -124,19 +124,28 @@ a{transition:color .15s}
 }
 
 /* Home page */
-.intro{padding-block:clamp(2.25rem,5vw,4rem) clamp(2.5rem,5vw,3.75rem)}
-/* The intro fills the first screen, so the featured panel starts below it instead of being cut off. */
-.intro{min-height:calc(100svh - 7.75rem);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
-@media(min-width:36.01rem){.intro{min-height:calc(100svh - 5.25rem)}}
-/* The featured section fills a screen of its own too, so jumping to it never lands half way into the next chart. */
-.featured{min-height:100svh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding-block:1.5rem}
-.intro h1{font-size:clamp(2.2rem,4.8vw,3.75rem);line-height:1.06;letter-spacing:-.03em;max-width:24ch;text-wrap:balance}
-.intro-foot{display:grid;gap:1.25rem 4rem;margin-top:clamp(1.75rem,4vw,3rem)}
-.intro-foot>p:first-child{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.5;max-width:40rem;text-wrap:pretty}
+/* The first screen is one composed picture: who I am, then the question the featured work asks, in a dark card that sits on the bottom edge of the window and carries on below it. Nothing on it is cut by the edge; the answer and the charts come as you scroll. --hd is the header's height, and --g sets the type from the window's width and height together, so the picture fits a phone, a snapped window and a large monitor. */
+:root{--hd:calc(clamp(2rem,4vw,3rem) + 3.75rem)}
+@media(max-width:42rem){:root{--hd:calc(7.85rem + env(safe-area-inset-top))}}
+@media(min-width:58.01rem){:root{--hd:calc(clamp(1.25rem,4.5svh,3rem) + 3.75rem)}}
+.intro{--g:clamp(15px,calc(1.9vw + 1.75svh - 4.5px),21px);--h1:2.1;min-height:calc(100svh - var(--hd));display:flex;flex-direction:column;box-sizing:border-box}
+.intro-text{margin-block:auto;padding-block:calc(var(--g)*1.1) calc(var(--g)*1.5)}
+.intro h1{font-size:calc(var(--g)*var(--h1));line-height:1.06;letter-spacing:-.03em;max-width:24ch;text-wrap:balance}
+.intro-foot{display:grid;gap:calc(var(--g)*1.05) 4rem;margin-top:calc(var(--g)*1.4)}
+.intro-foot>p:first-child{font-size:calc(var(--g)*1.08);line-height:1.5;max-width:42rem;text-wrap:pretty}
 .intro .profiles{margin:0}.profiles a{min-height:2.75rem}
-.featured{padding-bottom:clamp(1rem,3vw,2rem)}
-.featured>h2,.home .part>h2{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.12;letter-spacing:-.02em}
-.panels{display:grid;gap:1rem;margin-top:1.25rem}
+.lead{background:var(--ink);color:#fff;border-radius:6px 6px 0 0;padding:calc(var(--g)*1.3) clamp(1.5rem,3.4vw,2.75rem) calc(var(--g)*1.35);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k d" "t t" "m m";align-items:center;column-gap:1.5rem}.lead-text{display:contents}
+.lead p{margin:0;max-width:none}.lead .kicker{grid-area:k;font-weight:500;color:#c9c5ce;font-size:calc(var(--g)*.92)}
+.lead h2{grid-area:t;font-size:calc(var(--g)*1.62);font-weight:500;line-height:1.12;letter-spacing:-.025em;margin-block:.45em .5em;text-wrap:balance}
+.lead h2 a{color:inherit;text-decoration:none}.lead h2 a:hover{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--glow)}
+.lead .meta{grid-area:m;color:#c9c5ce;font-size:calc(var(--g)*.92)}.lead .meta span{display:inline-block}
+.lead .down{grid-area:d;display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;margin-block:-.75rem;font-weight:500;color:#fff;text-decoration-color:var(--glow)}.lead .down:hover{color:#fff}
+.lead :focus-visible{outline-color:#fff}
+/* The rest of the card follows without a gap: the answer and the two charts. */
+.featured{padding-bottom:clamp(2rem,5vw,4rem)}#work{scroll-margin-top:0}
+.panels.solo .panel{border-radius:0 0 6px 6px;padding-top:calc(var(--g,18px)*.4)}
+.home .part>h2{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.12;letter-spacing:-.02em}
+.panels{display:grid;gap:1rem}
 .panel{display:flex;flex-direction:column;color:#fff;padding:clamp(1.5rem,3.4vw,2.75rem);border-radius:6px;scroll-margin-top:1rem}
 .panel.dark{background:var(--ink)}.panel.red{background:#b82c0d}
 .panel .meta{color:#c9c5ce;margin:0}.panel .meta span{display:inline-block}.panel.red .meta{color:#ffe3da}
@@ -162,43 +171,35 @@ a{transition:color .15s}
 .panel .strip .wide{display:none}.panel .strip .narrow{display:block}
 .panels.solo{grid-template-columns:minmax(0,1fr)}.panels.solo .strip .wide{display:block}.panels.solo .strip .narrow{display:none}
 .panels.solo .panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(2rem,5vw,4rem);align-items:center;padding:clamp(1.75rem,3vw,2.5rem)}
-.panels.solo .panel h3{font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.15;margin-block:.6rem .9rem}.panels.solo .panel .links{padding-top:1.1rem}
+.panels.solo .panel .links{padding-top:1.1rem}
 .home section.part{grid-template-columns:minmax(0,4fr) minmax(0,8fr);padding-block:clamp(2.25rem,4.5vw,3.5rem);scroll-margin-top:0}
-#work{scroll-margin-top:-1rem}
+
 .home section.part>*{max-width:none}.home section.part>h2{max-width:12ch}.home section.part>p{max-width:40rem}
 }
 @media(max-width:46rem){.panel{margin-inline:calc(-1*clamp(1.25rem,4vw,2.5rem));border-radius:0;padding-inline:clamp(1.25rem,4vw,2.5rem);padding-block:2.25rem}.panels{gap:0}}
-/* On a phone the featured card is taller than the screen, so the whole section goes dark edge to edge and lands flush with the top: no white band above the card. Its first screen is the heading, the question and the two links, and the charts start on the next screen instead of peeking in half cut. The text size follows the screen's width and height (--f), so that block fills the first screen on any phone without leaving empty space. 4.45rem is the space above the text: section padding, heading and card padding. */
-@media(max-width:46rem){.featured{background:var(--ink);color:#fff}#work{scroll-margin-top:-1rem}
-.panels{margin-top:.75rem}.panel{padding-top:.5rem}
-.panel .pitch{--f:clamp(14px,calc(2.64vw + 1.94svh - 6.3px),24px);font-size:var(--f);height:auto;min-height:calc(100svh - 4.45rem);justify-content:space-between;padding-bottom:1.75rem}
-.panel .pitch h3{font-size:1.95em;margin-block:.4em .6em;max-width:none}.panel .pitch>p+p{margin-top:.85em}.panel .pitch .links{margin-top:0!important;padding-top:.9em;gap:.2em 1.6em}}
+/* On a phone or a narrow window the card runs edge to edge, on the first screen and below it, and the second sentence of the intro is left out so the first screen fits. */
+@media(max-width:46rem){.featured{background:var(--ink);color:#fff;padding-bottom:0}.intro .more{display:none}
+.lead{margin-inline:calc(-1*clamp(1.25rem,4vw,2.5rem));border-radius:0;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+.panels.solo .panel{padding-top:.25rem;border-radius:0}.panel .pitch{font-size:1.1rem;height:auto;padding-bottom:.5rem}.panel .pitch>p+p{margin-top:.85em}.panel .pitch .links{margin-top:0!important;padding-top:.9em;gap:.2em 1.6em}}
 
 ol.qs{list-style:none;padding:0;margin:0;max-width:46rem}
 .home .qs li{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:0 1rem;align-items:baseline}
 .qs .qn{font-size:.85rem;font-weight:500;letter-spacing:.08em;color:var(--accent,#c2410c)}
 .qs strong{display:block;font-weight:500}
 .qs p{margin:.35rem 0 0;font-size:1rem;line-height:1.5;color:var(--soft);max-width:38rem}
-/* On a phone or tablet the intro is only as tall as its words, so no empty bands sit above the headline or below the links. Its text grows a little with the screen (--g). */
-@media(max-width:58rem){.intro{--g:clamp(16px,calc(1.9vw + 1.75svh - 4.5px),21px);min-height:0;justify-content:flex-start;padding-block:calc(var(--g)*.7) calc(var(--g)*1.6)}
-.intro h1{font-size:calc(var(--g)*2.1);max-width:none}.intro-foot{margin-top:calc(var(--g)*1.5);gap:calc(var(--g)*1.1)}.intro-foot>p:first-child{font-size:calc(var(--g)*1.1)}}
-/* Short windows (a small phone, or a window snapped to part of a laptop screen): the intro's text steps down so the Featured heading is still on the first screen and not cut through by its bottom edge. */
-@media(max-width:46rem) and (max-height:36rem){.intro{--g:14.5px}.featured{padding-top:1rem}}
-@media(min-width:46.01rem) and (max-width:58rem) and (max-height:40rem){.intro{--g:clamp(15px,3.4svh,21px)}}
-/* On wider screens the featured card follows the intro directly: it no longer sits in the middle of an otherwise empty screen. */
-@media(min-width:46.01rem){.featured{min-height:0;justify-content:flex-start;padding-block:clamp(1.25rem,2.5vw,2rem) clamp(2.5rem,5vw,4rem)}}
-/* The desktop intro is as tall as its words too, with the headline close under the menu. */
-@media(min-width:58.01rem){.intro{min-height:0;justify-content:flex-start;padding-block:clamp(1rem,4svh,3rem) clamp(1rem,3.5svh,3rem)}
-/* The spacing and the headline follow the screen's height, so the Featured heading and the title of the featured work are on the first screen of a laptop as well as a large monitor. */
-.top>.wrap{padding-top:clamp(1.25rem,4.5svh,3rem)}
-.intro h1{font-size:clamp(2.2rem,min(4.8vw,7.6svh),3.75rem)}
-.intro-foot{margin-top:clamp(1rem,3.6svh,3rem);gap:clamp(.6rem,2svh,1.25rem) 4rem}
-.featured{padding-top:clamp(.5rem,2.2svh,2rem)}
-.panels.solo .panel{align-items:start}}
-/* A short laptop screen (about 13 inches with the browser's bars showing): slightly smaller type and tighter card padding, so the title of the featured work still fits on the first screen. */
-@media(min-width:58.01rem) and (max-height:47.5rem){.intro h1{font-size:clamp(2.2rem,min(4.8vw,6.4svh),3.75rem)}
-.intro-foot>p:first-child{font-size:1.1rem}.featured>h2{font-size:1.6rem}.panels{margin-top:.75rem}
-.panels.solo .panel{padding-top:1.5rem}.panels.solo .panel h3{font-size:1.5rem;margin-block:.4rem .8rem}}
+/* Short windows (a small phone, or a window snapped to part of a laptop screen): the type steps down so the first screen still fits. */
+@media(max-width:46rem) and (max-height:41.4rem){.intro{--g:clamp(14.5px,calc(1.9vw + 1.75svh - 8px),21px)}}
+@media(max-width:46rem) and (max-height:41.4rem){.intro-text{padding-block:calc(var(--g)*.7) calc(var(--g)*1.1)}.lead .meta{display:none}.lead h2{margin-bottom:0}}
+@media(min-width:46.01rem) and (max-width:58rem){.intro{--g:clamp(15px,min(calc(1.9vw + 1.75svh - 4.5px),2.75svh),21px)}}
+/* On a computer the headline is larger, the card's question sits beside its link, and everything follows the window's height as well as its width. */
+@media(min-width:58.01rem){.top>.wrap{padding-top:clamp(1.25rem,4.5svh,3rem)}
+.intro{--g:clamp(15px,min(1.9vw,2.3svh),26px);--h1:3.25}
+.intro-foot>p:first-child{font-size:calc(var(--g)*1.05)}
+.lead{padding-inline:clamp(1.75rem,3vw,2.5rem)}.lead h2{font-size:calc(var(--g)*1.75);max-width:30ch}
+.panels.solo .panel{align-items:start;padding-top:calc(var(--g,18px)*.6)}
+.panels.solo .pitch{height:auto;font-size:1.1rem}.panels.solo .panel .links{margin-top:0!important}}
+/* Below that width the charts sit under the text, with clear space between the links and the dots. */
+@media(max-width:58rem){.panel .figs{margin-top:1.75rem}}
 /* The results table fits a phone without sideways scrolling: short names, tighter cells, smaller figures. */
 .short{display:none}
 @media(max-width:42.5rem){table{min-width:0;font-size:clamp(.72rem,3.35vw,.9rem);table-layout:fixed}table .full{display:none}table .short{display:inline}
