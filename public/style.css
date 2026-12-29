@@ -128,8 +128,8 @@ a{transition:color .15s}
 :root{--hd:calc(clamp(2rem,4vw,3rem) + 3.75rem)}
 @media(max-width:42rem){:root{--hd:calc(7.85rem + env(safe-area-inset-top))}}
 @media(min-width:58.01rem){:root{--hd:calc(clamp(1.25rem,4.5svh,3rem) + 3.75rem)}}
-.intro{--g:clamp(15px,calc(1.9vw + 1.75svh - 4.5px),21px);--h1:2.1;min-height:calc(100svh - var(--hd));display:grid;grid-template-rows:minmax(0,4.5fr) auto minmax(0,1fr) auto;box-sizing:border-box}
-/* Spare height goes mostly above the headline, so the featured question stays close under the links. */
+.intro{--g:clamp(15px,calc(1.9vw + 1.75svh - 4.5px),21px);--h1:2.1;min-height:calc(100svh - var(--hd));display:grid;grid-template-rows:minmax(0,1.5fr) auto minmax(0,1fr) auto;box-sizing:border-box}
+/* Spare height is shared above the headline and under the links, a little more of it above, so the intro sits high and near the middle and the featured question stays close under the links. */
 .intro-text{grid-row:2;min-width:0;padding-block:calc(var(--g)*1.1) calc(var(--g)*.95)}.lead{grid-row:4;min-width:0}
 .intro h1{font-size:calc(var(--g)*var(--h1));line-height:1.06;letter-spacing:-.03em;max-width:24ch;text-wrap:balance}
 .intro-foot{display:grid;gap:calc(var(--g)*1.05) 4rem;margin-top:calc(var(--g)*1.4)}
@@ -177,7 +177,7 @@ a{transition:color .15s}
 }
 @media(max-width:46rem){.panel{margin-inline:calc(-1*clamp(1.25rem,4vw,2.5rem));border-radius:0;padding-inline:clamp(1.25rem,4vw,2.5rem);padding-block:2.25rem}.panels{gap:0}}
 /* On a phone or a narrow window the card runs edge to edge, and the second sentence of the intro is left out so the first screen fits. */
-@media(max-width:46rem){.featured{background:var(--ink);color:#fff;padding-bottom:0}.intro .more{display:none}
+@media(max-width:46rem){.featured{background:var(--ink);color:#fff;padding-bottom:0}#work{scroll-margin-top:-1rem}.intro .more{display:none}
 .panels.solo .panel{padding-top:1.6rem}.panel .pitch{font-size:1.1rem;height:auto;padding-bottom:.5rem}.panel .pitch>p+p{margin-top:.85em}.panel .pitch .links{margin-top:0!important;padding-top:.9em;gap:.2em 1.6em}}
 
 ol.qs{list-style:none;padding:0;margin:0;max-width:46rem}
@@ -191,11 +191,18 @@ ol.qs{list-style:none;padding:0;margin:0;max-width:46rem}
 @media(min-width:46.01rem) and (max-width:58rem){.intro{--g:clamp(15px,min(calc(1.9vw + 1.75svh - 4.5px),2.75svh),21px)}}
 /* On a computer the headline is larger, and everything follows the window's height as well as its width. */
 @media(min-width:58.01rem){.top>.wrap{padding-top:clamp(1.25rem,4.5svh,3rem)}
-.intro{--g:clamp(15px,min(1.9vw,2.3svh),26px);--h1:3.25}
+.intro{--h1:3.25}
 .intro-foot>p:first-child{font-size:calc(var(--g)*1.05)}
 .lead h2{font-size:calc(var(--g)*1.75);max-width:30ch}
-.panels.solo .panel{align-items:start}
-.panels.solo .pitch{height:auto;font-size:1.1rem}.panels.solo .panel .links{margin-top:0!important}}
+/* 'The answer' lands on the dark card with the same 1rem margin above and below it: the card is as tall as the window less those margins, with its text and charts centred inside. */
+.intro,.featured{--g:clamp(15px,min(1.9vw,2.55svh),27px)}
+.panels.solo .panel{align-items:center;box-sizing:border-box;min-height:calc(100svh - 2rem)}
+.panels.solo .pitch{height:auto;font-size:clamp(1.1rem,2.3svh,1.3rem)}.panels.solo .panel .links{margin-top:0!important}
+.panels.solo .figs{gap:clamp(1.5rem,4.5svh,3rem)}}
+/* On a taller window the question comes along too: the jump lands with the Featured question at the top and the card filling the rest, and the card stops growing on a very large monitor, so it is never a mostly empty box. 11.08 times --g is the height of the question block. */
+@media(min-width:58.01rem) and (min-height:50rem){#work{scroll-margin-top:calc(var(--g)*11.08 + 1px)}
+.panels.solo .panel{min-height:min(calc(100svh - var(--g)*11.08 - 1px - 2rem),46rem)}}
+
 /* Below that width the charts sit under the text, with clear space between the links and the dots. */
 @media(max-width:58rem){.panel .figs{margin-top:1.75rem}}
 /* The results table fits a phone without sideways scrolling: short names, tighter cells, smaller figures. */
