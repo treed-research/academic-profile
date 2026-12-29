@@ -110,9 +110,9 @@ a{transition:color .15s}
 .chart .dot,.scatter .dot{animation:show .45s backwards,pop linear both;animation-timeline:auto,view(0% 8%);animation-range:normal,entry 0% entry calc(100% + 4rem)}
 .lvl{animation:grow linear both;animation-timeline:view(0% 6%);animation-range:entry 0% entry calc(100% + 7rem)}
 .study~.part>:not(h2){animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 6rem}
-/* Where supported, the dots fill in as the panel scrolls into view, since the intro now fills the first screen. */
-.panel .strip{view-timeline:--tally block}.strip .pip{animation:pop linear both;animation-timeline:--tally;animation-delay:0s}
-.strip .t0{animation-range:cover 5.0% cover 12.0%}.strip .t1{animation-range:cover 7.5% cover 14.5%}.strip .t2{animation-range:cover 10.0% cover 17.0%}.strip .t3{animation-range:cover 12.5% cover 19.5%}.strip .t4{animation-range:cover 16.0% cover 22.0%}.strip .t5{animation-range:cover 16.8% cover 22.8%}.strip .t6{animation-range:cover 17.6% cover 23.6%}.strip .t7{animation-range:cover 18.4% cover 24.4%}.strip .t8{animation-range:cover 19.2% cover 25.2%}.strip .t9{animation-range:cover 20.0% cover 26.0%}.strip .t10{animation-range:cover 20.8% cover 26.8%}.strip .t11{animation-range:cover 21.6% cover 27.6%}.strip .t12{animation-range:cover 22.4% cover 28.4%}.strip .t13{animation-range:cover 23.2% cover 29.2%}.strip .t14{animation-range:cover 24.0% cover 30.0%}.strip .t15{animation-range:cover 24.8% cover 30.8%}.strip .t16{animation-range:cover 25.6% cover 31.6%}.strip .t17{animation-range:cover 26.4% cover 32.4%}.strip .t18{animation-range:cover 27.2% cover 33.2%}.strip .t19{animation-range:cover 28.0% cover 34.0%}.strip .t20{animation-range:cover 28.8% cover 34.8%}.strip .t21{animation-range:cover 29.6% cover 35.6%}.strip .t22{animation-range:cover 30.4% cover 36.4%}.strip .t23{animation-range:cover 31.2% cover 37.2%}.strip .t24{animation-range:cover 32.0% cover 38.0%}.strip .t25{animation-range:cover 32.8% cover 38.8%}.strip .t26{animation-range:cover 33.6% cover 39.6%}.strip .t27{animation-range:cover 34.4% cover 40.4%}.strip .t28{animation-range:cover 35.2% cover 41.2%}.strip .t29{animation-range:cover 36.0% cover 42.0%}.strip .t30{animation-range:cover 36.8% cover 42.8%}.strip .t31{animation-range:cover 37.6% cover 43.6%}
+/* Where supported, and where the charts sit below the first screen (phones and narrow windows), the dots fill in as they scroll into view. On a wide window the card is on the first screen, so there the dots pop in on a timer when the page opens. */
+@media(max-width:58rem){.panel .strip{view-timeline:--tally block}.strip .pip{animation:pop linear both;animation-timeline:--tally;animation-delay:0s}
+.strip .t0{animation-range:cover 5.0% cover 12.0%}.strip .t1{animation-range:cover 7.5% cover 14.5%}.strip .t2{animation-range:cover 10.0% cover 17.0%}.strip .t3{animation-range:cover 12.5% cover 19.5%}.strip .t4{animation-range:cover 16.0% cover 22.0%}.strip .t5{animation-range:cover 16.8% cover 22.8%}.strip .t6{animation-range:cover 17.6% cover 23.6%}.strip .t7{animation-range:cover 18.4% cover 24.4%}.strip .t8{animation-range:cover 19.2% cover 25.2%}.strip .t9{animation-range:cover 20.0% cover 26.0%}.strip .t10{animation-range:cover 20.8% cover 26.8%}.strip .t11{animation-range:cover 21.6% cover 27.6%}.strip .t12{animation-range:cover 22.4% cover 28.4%}.strip .t13{animation-range:cover 23.2% cover 29.2%}.strip .t14{animation-range:cover 24.0% cover 30.0%}.strip .t15{animation-range:cover 24.8% cover 30.8%}.strip .t16{animation-range:cover 25.6% cover 31.6%}.strip .t17{animation-range:cover 26.4% cover 32.4%}.strip .t18{animation-range:cover 27.2% cover 33.2%}.strip .t19{animation-range:cover 28.0% cover 34.0%}.strip .t20{animation-range:cover 28.8% cover 34.8%}.strip .t21{animation-range:cover 29.6% cover 35.6%}.strip .t22{animation-range:cover 30.4% cover 36.4%}.strip .t23{animation-range:cover 31.2% cover 37.2%}.strip .t24{animation-range:cover 32.0% cover 38.0%}.strip .t25{animation-range:cover 32.8% cover 38.8%}.strip .t26{animation-range:cover 33.6% cover 39.6%}.strip .t27{animation-range:cover 34.4% cover 40.4%}.strip .t28{animation-range:cover 35.2% cover 41.2%}.strip .t29{animation-range:cover 36.0% cover 42.0%}.strip .t30{animation-range:cover 36.8% cover 42.8%}.strip .t31{animation-range:cover 37.6% cover 43.6%}}
 .grow .bb,.grow .bw{animation:grow linear both;animation-timeline:--fig;animation-range:entry 25% entry 100%}
 .grow .val{animation:show linear both;animation-timeline:--fig;animation-range:entry 80% entry 100%}
 }}
@@ -132,14 +132,14 @@ a{transition:color .15s}
 .featured{min-height:100svh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding-block:1.5rem}
 .intro h1{font-size:clamp(2.2rem,4.8vw,3.75rem);line-height:1.06;letter-spacing:-.03em;max-width:24ch;text-wrap:balance}
 .intro-foot{display:grid;gap:1.25rem 4rem;margin-top:clamp(1.75rem,4vw,3rem)}
-.intro-foot>p:first-child{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.5;max-width:40rem}
+.intro-foot>p:first-child{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.5;max-width:40rem;text-wrap:pretty}
 .intro .profiles{margin:0}.profiles a{min-height:2.75rem}
 .featured{padding-bottom:clamp(1rem,3vw,2rem)}
 .featured>h2,.home .part>h2{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.12;letter-spacing:-.02em}
 .panels{display:grid;gap:1rem;margin-top:1.25rem}
 .panel{display:flex;flex-direction:column;color:#fff;padding:clamp(1.5rem,3.4vw,2.75rem);border-radius:6px;scroll-margin-top:1rem}
 .panel.dark{background:var(--ink)}.panel.red{background:#b82c0d}
-.panel .meta{color:#c9c5ce;margin:0}.panel.red .meta{color:#ffe3da}
+.panel .meta{color:#c9c5ce;margin:0}.panel .meta span{display:inline-block}.panel.red .meta{color:#ffe3da}
 .panel h3{font-size:clamp(1.6rem,3vw,2.5rem);font-weight:500;line-height:1.1;letter-spacing:-.025em;margin-block:.75rem 1.1rem;max-width:20ch}
 .panel.red h3{font-size:clamp(1.5rem,2.3vw,1.95rem);line-height:1.15}
 .panel h3 a{text-decoration:none}.panel h3 a:hover{text-decoration:underline;text-decoration-thickness:2px}
@@ -182,6 +182,9 @@ ol.qs{list-style:none;padding:0;margin:0;max-width:46rem}
 /* On a phone or tablet the intro is only as tall as its words, so no empty bands sit above the headline or below the links. Its text grows a little with the screen (--g). */
 @media(max-width:58rem){.intro{--g:clamp(16px,calc(1.9vw + 1.75svh - 4.5px),21px);min-height:0;justify-content:flex-start;padding-block:calc(var(--g)*.7) calc(var(--g)*1.6)}
 .intro h1{font-size:calc(var(--g)*2.1);max-width:none}.intro-foot{margin-top:calc(var(--g)*1.5);gap:calc(var(--g)*1.1)}.intro-foot>p:first-child{font-size:calc(var(--g)*1.1)}}
+/* Short windows (a small phone, or a window snapped to part of a laptop screen): the intro's text steps down so the Featured heading is still on the first screen and not cut through by its bottom edge. */
+@media(max-width:46rem) and (max-height:36rem){.intro{--g:14.5px}.featured{padding-top:1rem}}
+@media(min-width:46.01rem) and (max-width:58rem) and (max-height:40rem){.intro{--g:clamp(15px,3.4svh,21px)}}
 /* On wider screens the featured card follows the intro directly: it no longer sits in the middle of an otherwise empty screen. */
 @media(min-width:46.01rem){.featured{min-height:0;justify-content:flex-start;padding-block:clamp(1.25rem,2.5vw,2rem) clamp(2.5rem,5vw,4rem)}}
 /* The desktop intro is as tall as its words too, with the headline close under the menu. */
