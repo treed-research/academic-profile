@@ -128,7 +128,7 @@ a{transition:color .15s}
 :root{--hd:calc(clamp(2rem,4vw,3rem) + 3.75rem)}
 @media(max-width:42rem){:root{--hd:calc(7.85rem + env(safe-area-inset-top))}}
 @media(min-width:58.01rem){:root{--hd:calc(clamp(1.25rem,4.5svh,3rem) + 3.75rem)}}
-.intro{--g:clamp(15px,calc(1.9vw + 1.75svh - 4.5px),21px);--h1:2.1;min-height:calc(100svh - var(--hd));display:grid;grid-template-rows:minmax(0,1.5fr) auto minmax(0,1fr) auto;box-sizing:border-box}
+.intro{--g:clamp(15px,calc(1.9vw + 1.75svh - 4.5px),21px);--h1:2.1;min-height:calc(100svh - var(--hd));display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1.1fr) auto;box-sizing:border-box}
 /* Spare height is shared above the headline and under the links, a little more of it above, so the intro sits high and near the middle and the featured question stays close under the links. */
 .intro-text{grid-row:2;min-width:0;padding-block:calc(var(--g)*1.1) calc(var(--g)*.95)}.lead{grid-row:4;min-width:0}
 .intro h1{font-size:calc(var(--g)*var(--h1));line-height:1.06;letter-spacing:-.03em;max-width:24ch;text-wrap:balance}
