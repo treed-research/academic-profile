@@ -142,6 +142,8 @@ a{transition:color .15s}
 .lead .meta{grid-area:m;color:var(--soft);font-size:calc(var(--g)*.92)}.lead .meta span{display:inline-block}
 .lead .down{grid-area:d;display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;margin-block:-.75rem;font-weight:500}
 /* The card with the answer and the two charts follows directly. */
+/* The answer is the largest thing in the card, set like the question above it, so the text column carries as much weight as the charts beside it. */
+.panel .pitch .ans{font-size:1.6rem;font-weight:500;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}.panel .pitch .ans+p{margin-top:1em}
 .featured{padding-bottom:clamp(2rem,5vw,4rem)}#work{scroll-margin-top:0}
 .home .part>h2{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.12;letter-spacing:-.02em}
 .panels{display:grid;gap:1rem}
@@ -197,7 +199,7 @@ ol.qs{list-style:none;padding:0;margin:0;max-width:46rem}
 /* 'The answer' lands on the dark card with the same 1rem margin above and below it: the card is as tall as the window less those margins, with its text and charts centred inside. */
 .intro,.featured{--g:clamp(15px,min(1.9vw,2.55svh),27px)}
 .panels.solo .panel{align-items:center;box-sizing:border-box;min-height:calc(100svh - 2rem)}
-.panels.solo .pitch{height:auto;font-size:clamp(1.1rem,2.3svh,1.3rem)}.panels.solo .panel .links{margin-top:0!important}
+.panels.solo .pitch{height:auto;font-size:clamp(1.1rem,2.3svh,1.3rem)}.panels.solo .pitch .ans{font-size:calc(var(--g)*1.75)}.panels.solo .panel .links{margin-top:0!important}
 .panels.solo .figs{gap:clamp(1.5rem,4.5svh,3rem)}}
 /* On a taller window the question comes along too: the jump lands with the Featured question at the top and the card filling the rest, and the card stops growing on a very large monitor, so it is never a mostly empty box. 11.08 times --g is the height of the question block. */
 @media(min-width:58.01rem) and (min-height:50rem){#work{scroll-margin-top:calc(var(--g)*11.08 + 1px)}
